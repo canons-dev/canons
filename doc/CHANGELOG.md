@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.5 (2026-12-15)
 
-Rule content changes (minor while 0.x: they tighten C10, C14, C15, C18, C22 and C23). Review the new block after upgrading.
+This release changes the managed rules (tightened C10, C14, C15, C18, C22, C23) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading.
 
 - C10: any question the user must answer (an open decision, a confirmation) goes through the client's question UI when it has one, not as a question in reply text.
 - C14: work shipped before it could be verified goes on a durable re-test list the project keeps, on the spot.
