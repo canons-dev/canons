@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Rule content changes (minor while 0.x: they tighten C10, C14, C15, C18, C22 and C23). Review the new block after upgrading.
+
+- C10: any question the user must answer (an open decision, a confirmation) goes through the client's question UI when it has one, not as a question in reply text.
+- C14: work shipped before it could be verified goes on a durable re-test list the project keeps, on the spot.
+- C15: two layers of checks, deterministic ones (no network, AI, real database or clock) and checks against real services as a separate release gate; no hollow tests that exist only for coverage.
+- C18: a name that may still change (a provisional brand or product name) stays out of stable identifiers, file names, config keys and table names; display text comes from one source.
+- C22: adding a top-level dependency is the user's call.
+- C23: long-running work reports progress unprompted at a steady interval (hourly unless the project says otherwise) and its result as soon as it ends; without a scheduler, every reply carries progress and an estimated finish.
+- The zh-CN block grows by about 1 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+
 ## 0.2.4 (2026-11-20)
 
 No changes to rules, skills or the CLI; this release only checks the publish workflow, now `.github/workflows/upload.yml`. Upgrading is optional: decline it with `canons latest --decline 0.2.4`.
