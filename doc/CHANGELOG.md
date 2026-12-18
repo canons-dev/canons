@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-18)
 
 Changes the managed rules: fewer rules that only shape replies or style, and a default of carrying work through to its acceptance criteria. Ids are unchanged; run `update --accept-major` after reading this entry. The reasons are in `doc/DESIGN.md` ("Fewer, sharper rules").
 
