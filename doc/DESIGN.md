@@ -26,6 +26,18 @@ Two risks come with goal-only text, and the writing guards against both:
 - **Drift between agents.** The more abstract a goal, the more Codex, Claude Code and Cursor diverge. Each outcome therefore comes with criteria someone else can observe ("the receiving agent can continue without coming back to ask"), not a bare aspiration.
 - **Reasoned skipping.** A capable agent can talk itself out of a confirmation ("this is not really ambiguous"). Required confirmations and verification are written so their result is checkable (C11, C12), not left to the agent's own judgement.
 
+## Fewer, sharper rules: goal, deliverable, acceptance criteria
+
+The canon gives an agent the goal, what it must deliver and how anyone can tell it is done, then lets it work: by default it carries the task through to those criteria (C29), corrects its own failures and verifies the result (C15), instead of stopping to ask at every step.
+
+**Why.** Many instruction-file rules are patches for weaker models' habits: reply formatting ("end with a summary and next steps", "use bullet points"), generic code-style lectures, "ask before every change" on work that has tests. On a stronger model they pin it to a worse default. A clear outcome with a concrete check beats a long procedure, and a model left without one either stops early or quietly delivers something else; hence "finish what you can and say what is missing" (C29).
+
+What this keeps:
+
+- **Boundaries stay hard.** Authority, security and data boundaries (C8, C20, C26–C28, V1–V4) are not habits; persistence never widens them (C29). Facts an agent cannot infer and formats something parses stay too.
+- **A rule earns its place.** A new item must name a failure that agents actually show, and its outcome must be checkable. Remove rules one at a time and keep a removal only when the work stays as good.
+- **Asking is for genuine ambiguity.** Short of that, the agent takes the reasonable, reversible reading, states it and keeps going (C10). Pushback is weighed on its evidence, not obeyed or resisted by default (C29).
+
 ## Text states the outcome, checks enforce it
 
 Wherever an outcome can be checked mechanically — one source, thin adapters, the byte budget, managed content left untouched, rule globs and links that resolve, anchors that still exist, skills in the shared format, scripts and paths that still exist — `canons verify` checks it. A heuristic check (sizes, nested references, stale names) is a warning, so a false positive never blocks; `--strict` lets a project make it a gate. The rule text then only needs the outcome and its reason; it does not need to describe the check. Checks stay deterministic (no network, no AI, no clock) so they give the same answer in every client and in CI.
