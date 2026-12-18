@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+Changes the managed rules: fewer rules that only shape replies or style, and a default of carrying work through to its acceptance criteria. Ids are unchanged; run `update --accept-major` after reading this entry. The reasons are in `doc/DESIGN.md` ("Fewer, sharper rules").
+
+- New C29 (section "Working style"): carry a task through to its acceptance criteria without waiting to be prompted; when blocked, try another approach within scope; finish what you can and say what is missing instead of stopping early or delivering something else; weigh pushback on its evidence. Persistence never widens what C8, C10 and C20 leave to the user.
+- C15: keep going until the agreed checks pass, fix the cause rather than the check, and review your own output as a reviewer would before finishing.
+- C10: short of genuine ambiguity, take the reasonable, reversible reading, state it and keep going.
+- Condensed: C14 drops the table suggestion; C18 no longer ranks length first; C22 drops lines that restated default behaviour and folds abstractions and configuration into "extras"; C24 keeps only "lead with results and decisions" and the supplement file.
+
 ## 0.2.5 (2026-12-15)
 
 This release changes the managed rules (tightened C10, C14, C15, C18, C22, C23) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading.
