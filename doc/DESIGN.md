@@ -38,6 +38,18 @@ What this keeps:
 - **A rule earns its place.** A new item must name a failure that agents actually show, and its outcome must be checkable. Remove rules one at a time and keep a removal only when the work stays as good.
 - **Asking is for genuine ambiguity.** Short of that, the agent takes the reasonable, reversible reading, states it and keeps going (C10). Pushback is weighed on its evidence, not obeyed or resisted by default (C29).
 
+## Long-term cost first
+
+Agents recommend the solution that costs least over the project's life (C10), and a change does not leave its own leftovers behind (C30).
+
+**Why.** Agents tend to weigh options by the size of the diff, because that is the cost they can see. The rest falls on the project: a second code path kept "for now", a workaround without an owner, a migration that stops halfway. Each looks harmless in its own change, and the next agent copies it as the local convention.
+
+What keeps this from turning into scope creep:
+
+- **It raises the quality of the work asked for, not its size.** C30 covers what the change itself replaces or introduces; existing problems are pointed out and left to the user (C22).
+- **The user still chooses.** A clearly more expensive long-term solution is presented next to the shortcut, not adopted silently (C10).
+- **Compatibility is not a leftover to delete.** What C27 needs stays, recorded with why and until when, so someone can check it.
+
 ## Text states the outcome, checks enforce it
 
 Wherever an outcome can be checked mechanically — one source, thin adapters, the byte budget, managed content left untouched, rule globs and links that resolve, anchors that still exist, skills in the shared format, scripts and paths that still exist — `canons verify` checks it. A heuristic check (sizes, nested references, stale names) is a warning, so a false positive never blocks; `--strict` lets a project make it a gate. The rule text then only needs the outcome and its reason; it does not need to describe the check. Checks stay deterministic (no network, no AI, no clock) so they give the same answer in every client and in CI.
