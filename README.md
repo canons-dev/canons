@@ -11,7 +11,21 @@ Teams that use more than one coding agent end up with `AGENTS.md`, `CLAUDE.md`, 
 - **One copy of every instruction.** `AGENTS.md`, `.agents/rules/` and `.agents/skills/` are the only real files; client entry points are thin adapters (`CLAUDE.md` holds only the import `@AGENTS.md`; `.claude/rules` and `.claude/skills` are relative symlinks).
 - **Path-scoped rules for every client.** Rules declare `paths` in frontmatter. Claude Code loads them natively; for every other client the root instructions require `canons scopes <path>` before editing and `canons scopes --changed` before finishing.
 - **A shared baseline.** A managed block in `AGENTS.md` carries agent conventions (Git authority, verification, handoffs, documentation hygiene). Your project rules live outside the block.
+- **Fewer, sharper rules.** Rules written to patch weaker models hold a stronger one back. The baseline states the outcome, the reason and how to check it, and leaves the method to the agent; only authority, security and data boundaries stay hard. See below.
 - **Deterministic guards.** `canons verify` catches hand-edited managed content, copies instead of adapters, broken links in `AGENTS.md`, rules and skills, an `AGENTS.override.md` that would make Codex skip `AGENTS.md`, instruction chains over the 32 KiB Codex reads, skills that break the [Agent Skills](https://agentskills.io/specification) format, and project instructions that name npm scripts or paths that no longer exist.
+
+## Rules that keep up with the model
+
+An instruction file tends to grow with every mistake an agent makes, and hardly anyone removes a rule when the model improves. A widely read [prompting guide](https://x.com/i/status/2131667061084446925) makes the case: try removing broad formatting and style rules, and "ask before every change" on work that has tests, one at a time; keep architecture, security and output-format rules, and ask for an outcome with a way to verify it instead of a list of steps.
+
+canons builds that into the shared baseline:
+
+- **Outcome, reason, check.** A method appears only as an example, so a more capable agent can use a better one.
+- **Done means verified.** Agents carry a task through to agreed checks, and say what is missing when they cannot finish.
+- **Boundaries do not loosen.** Who may commit, touch another repository or use real data does not depend on how capable the model is.
+- **Upgrades instead of pile-up.** The baseline is replaced as a whole on upgrade, so outdated rules leave your `AGENTS.md` too.
+
+Your own rules stay yours: canons limits the size of `AGENTS.md` and catches stale references, but which rules to drop is your call. The reasoning is in [doc/DESIGN.md](https://github.com/canons-dev/canons/blob/main/doc/DESIGN.md#fewer-sharper-rules-goal-deliverable-acceptance-criteria).
 
 ## Set up with your coding agent
 
