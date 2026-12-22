@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 (unreleased)
+
+This release changes the managed rules (tightened C10, new C30) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading: agents recommend the best long-term solution and leave no legacy problems behind. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first").
+
+- C10: recommend the best long-term solution, judged by its cost over the project's life rather than the size of today's change. Presenting it next to a cheaper shortcut, and leaving the choice to the user, is unchanged.
+- New C30 (section "Working style"): within the scope asked, fix the root cause and remove the replaced path, temporary workarounds and half-finished migrations in the same change; what has to stay goes on a durable list with why it stays and when it can go. Problems outside the scope are pointed out, not fixed in passing.
+- The block grows by about 0.6 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+
 ## 0.3.0 (2026-12-18)
 
 Changes the managed rules: fewer rules that only shape replies or style, and a default of carrying work through to its acceptance criteria. Ids are unchanged; run `update --accept-major` after reading this entry. The reasons are in `doc/DESIGN.md` ("Fewer, sharper rules").

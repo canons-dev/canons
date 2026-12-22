@@ -11,7 +11,21 @@
 - **每条指令只有一份。** 只有 `AGENTS.md`、`.agents/rules/`、`.agents/skills/` 是实体文件；客户端入口是薄适配：`CLAUDE.md` 只有一行导入 `@AGENTS.md`，`.claude/rules`、`.claude/skills` 是相对软链接。
 - **路径级规则对所有客户端生效。** 规则在 frontmatter 里声明 `paths`。Claude Code 原生加载；其他客户端由根指令要求修改前跑 `canons scopes <路径>`、完成前跑 `canons scopes --changed`。
 - **共享基线。** `AGENTS.md` 里的托管区块承载通用的 agent 约定（Git 授权、验证、交接、文档卫生）。项目自己的规则写在区块之外。
+- **规则少而准。** 为弱模型打的补丁会拖累更强的模型。共享基线只写要达到的结果、理由和怎么验证，做法交给 agent；只有授权、安全和数据边界保持硬性。详见下文。
 - **确定性守护。** `canons verify` 能发现：托管内容被手改、用复制代替适配、`AGENTS.md`、规则和技能里的死链、会让 Codex 跳过 `AGENTS.md` 的 `AGENTS.override.md`、超出 Codex 读取上限（32 KiB）的指令链、不符合 [Agent Skills](https://agentskills.io/specification) 格式的技能，以及项目指令里已经不存在的 npm script 和路径。
+
+## 规则跟得上模型
+
+agent 每犯一次错，指令文件就容易多一条规则；模型变强以后，却很少有人回头删。一篇流传很广的[提示词指南](https://x.com/i/status/2131667061084446925)讲的就是这件事：把宽泛的格式、风格规则，以及有测试的任务上“每次改动前先问”的规则，逐条删掉试试；保留架构、安全和输出格式规则；提要求时写结果和验证方法，不写步骤清单。
+
+canons 把这个思路做进了共享基线：
+
+- **结果、理由、验证。** 做法只作为例子出现，能力更强的 agent 可以换更好的。
+- **验证过才算完成。** agent 把任务推进到约定的检查通过为止，做不完时说清缺了什么。
+- **边界不放松。** 谁能提交、能不能动其他仓库、能不能用真实数据，不因为模型更强而改变。
+- **升级替换，不越堆越多。** 基线在升级时整体替换，过时的规则也随之离开你的 `AGENTS.md`。
+
+你自己的规则仍由你决定：canons 限制 `AGENTS.md` 的大小、找出失效的引用，但删哪条由你定。设计理由见 [doc/DESIGN.md](https://github.com/canons-dev/canons/blob/main/doc/DESIGN.md#fewer-sharper-rules-goal-deliverable-acceptance-criteria)。
 
 ## 交给 coding agent 安装
 
