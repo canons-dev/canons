@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.1 (unreleased)
+## 0.3.1 (2026-12-22)
 
 This release changes the managed rules (tightened C10, new C30) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading: agents recommend the best long-term solution and leave no legacy problems behind. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first").
 
