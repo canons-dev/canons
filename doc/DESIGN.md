@@ -57,6 +57,7 @@ Agents find docs by path and search; a person who owns the project needs the who
 **Why.** Docs written change by change get deeper, not clearer: each is accurate, and together they give no one an overview. Asked for one, an agent tends to add another document, which repeats the others and goes stale first. Opening the existing docs with the overview keeps one source (C6).
 
 - **Checkable.** Someone who reads only the sections the README names can say what went wrong before, how the system fits together and where it is going.
+- **Kept current by the change that breaks it.** C15 already asks for affected docs to follow a change, but an agent updates the detailed doc next to the code and overlooks the overview a level above. A person reading only the overview has nothing to compare it with, so a stale one misleads silently. C5 therefore names these sections and the moment to check them.
 - **Conditional.** A project whose docs can be read in one sitting needs none of this, so there is no template and no `verify` check; a check could only see that links exist, not that the overview is good.
 - **Direction has an owner.** An agent can collect candidates from recorded decisions, but the order is a judgement about the business, so its draft is marked as one.
 
