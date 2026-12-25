@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.3 (unreleased)
+
+This release changes the managed rules (extended C5) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged.
+
+- C5: the overview sections the README names must stay current, because people decide from them. Before finishing, compare the actual diff with them, the present above all, update in the same change whatever it made untrue, and tell the user about anything already stale.
+- The block grows by about 0.3 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+
 ## 0.3.2 (2026-12-25)
 
 This release changes the managed rules (extended C5) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("A way in for people").
