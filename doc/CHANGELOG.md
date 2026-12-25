@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.2 (unreleased)
+## 0.3.2 (2026-12-25)
 
 This release changes the managed rules (extended C5) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("A way in for people").
 
