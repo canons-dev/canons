@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 (unreleased)
+
+Changes the managed rules (extended C5): run `update --accept-major` after reading this entry. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("A way in for people").
+
+- C5: once the docs are too many to read through, the README names the few sections that convey the project's past (lessons), present (structure, key decisions, weak spots) and future (direction, what is deliberately not done). Overviews open existing docs instead of adding another one; the project owner confirms the direction, and an agent's draft is marked as a draft. Projects with few docs have nothing to do.
+- The block grows by about 0.5 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+
 ## 0.3.1 (2026-12-22)
 
 This release changes the managed rules (tightened C10, new C30) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading: agents recommend the best long-term solution and leave no legacy problems behind. Existing ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first").

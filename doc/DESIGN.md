@@ -50,6 +50,16 @@ What keeps this from turning into scope creep:
 - **The user still chooses.** A clearly more expensive long-term solution is presented next to the shortcut, not adopted silently (C10).
 - **Compatibility is not a leftover to delete.** What C27 needs stays, recorded with why and until when, so someone can check it.
 
+## A way in for people
+
+Agents find docs by path and search; a person who owns the project needs the whole picture first. C5 therefore asks the README of a project with many docs to name the few sections that convey its past, present and future.
+
+**Why.** Docs written change by change get deeper, not clearer: each is accurate, and together they give no one an overview. Asked for one, an agent tends to add another document, which repeats the others and goes stale first. Opening the existing docs with the overview keeps one source (C6).
+
+- **Checkable.** Someone who reads only the sections the README names can say what went wrong before, how the system fits together and where it is going.
+- **Conditional.** A project whose docs can be read in one sitting needs none of this, so there is no template and no `verify` check; a check could only see that links exist, not that the overview is good.
+- **Direction has an owner.** An agent can collect candidates from recorded decisions, but the order is a judgement about the business, so its draft is marked as one.
+
 ## Text states the outcome, checks enforce it
 
 Wherever an outcome can be checked mechanically — one source, thin adapters, the byte budget, managed content left untouched, rule globs and links that resolve, anchors that still exist, skills in the shared format, scripts and paths that still exist — `canons verify` checks it. A heuristic check (sizes, nested references, stale names) is a warning, so a false positive never blocks; `--strict` lets a project make it a gate. The rule text then only needs the outcome and its reason; it does not need to describe the check. Checks stay deterministic (no network, no AI, no clock) so they give the same answer in every client and in CI.
