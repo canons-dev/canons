@@ -2,10 +2,12 @@
 
 ## 0.3.3 (unreleased)
 
-This release changes the managed rules (extended C5) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged.
+This release changes the managed rules (extended C5 and C10) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged.
 
 - C5: the overview sections the README names must stay current, because people decide from them. Before finishing, compare the actual diff with them, the present above all, update in the same change whatever it made untrue, and tell the user about anything already stale.
-- The block grows by about 0.3 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+- C5: project decisions with their reasons, pitfalls and roadmap status belong in the repository too, not only conventions, so every teammate and agent works from the same record.
+- C10: when the user is mistaken, asks for something unreasonable, or a clearly better long-term option exists, the agent says so unprompted with evidence, cost and an alternative; the user still decides.
+- The block grows by about 0.6 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
 
 ## 0.3.2 (2026-12-25)
 

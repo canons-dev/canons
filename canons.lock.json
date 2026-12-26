@@ -2,7 +2,7 @@
   "format": 1,
   "canons": "0.3.3",
   "locale": "en",
-  "digest": "3ac1fd1ee4ea5f9cfb8206cfb17e9c775df540bfb1587f8d4fe596bdefbc9c39",
+  "digest": "85ba1192e62cc62c5f874fbf43e297ed82a48f42b2d50917e92b877c28dde439",
   "hashes": {
     ".agents/rules/canons/layout.md": "21b56ff2f242765875a753cc9637c0f9d45e4aa87e423601c63c1bfb0ed4ad1b",
     ".agents/rules/canons/vendor.md": "e6362775c16c4c0c19d16a65cfdc140c24ba283e325aede3467384c1f75f4b14",

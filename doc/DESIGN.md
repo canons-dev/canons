@@ -36,6 +36,7 @@ What this keeps:
 
 - **Boundaries stay hard.** Authority, security and data boundaries (C8, C20, C26–C28, V1–V4) are not habits; persistence never widens them (C29). Facts an agent cannot infer and formats something parses stay too.
 - **A rule earns its place.** A new item must name a failure that agents actually show, and its outcome must be checkable. Remove rules one at a time and keep a removal only when the work stays as good.
+- **Silence is not agreement.** An agent that notices a wrong premise or a clearly better option and complies anyway leaves the user to find out later, at a higher price. C10 asks it to speak up with evidence and an alternative; the decision stays with the user, so this widens no authority.
 - **Asking is for genuine ambiguity.** Short of that, the agent takes the reasonable, reversible reading, states it and keeps going (C10). Pushback is weighed on its evidence, not obeyed or resisted by default (C29).
 
 ## Long-term cost first
