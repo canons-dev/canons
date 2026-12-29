@@ -2,12 +2,51 @@
 
 ## 0.3.3 (unreleased)
 
-This release changes the managed rules (extended C5 and C10) but is published as a patch, so `update` applies it without `--accept-major`. Review the new block after upgrading. Existing ids are unchanged.
+This release rewrites the managed block around goals and retires every C id. By the rules in the README that is a breaking change, but it is published as a patch, so `update` applies it without `--accept-major`. Read this entry before upgrading, review the new block afterwards, and replace C ids cited in your own rules and docs using the table below. `verify` now warns about them in instruction files (`AGENTS.md`, rules, skills), so `verify --strict` fails until they are replaced; search your other docs yourself. One of them may be the comment `create` once wrote under Project settings; it now reads "Read by the canons block (F2)". The reasons are in `doc/DESIGN.md` ("How rule content is written", "Staying small").
 
-- C5: the overview sections the README names must stay current, because people decide from them. Before finishing, compare the actual diff with them, the present above all, update in the same change whatever it made untrue, and tell the user about anything already stale.
-- C5: project decisions with their reasons, pitfalls and roadmap status belong in the repository too, not only conventions, so every teammate and agent works from the same record.
-- C10: when the user is mistaken, asks for something unreasonable, or a clearly better long-term option exists, the agent says so unprompted with evidence, cost and an alternative; the user still decides.
-- The block grows by about 0.6 KB; check that your root `AGENTS.md` still fits its budget after upgrading.
+- The block now has 13 items in three parts instead of 30: goals (G1–G4), each with the results anyone can check once the work is done; boundaries (B1–B4), what the user decides; facts (F1–F5), what an agent cannot guess. It is written for people as well as agents, and shrinks from 11.6 KB to 4.0 KB in English.
+- B3 is stricter than before: any change in behaviour the request does not name is proposed first and waits for a yes, even when it is the better fix.
+- G3: when the request rests on a mistake, or a clearly better long-term option exists, the agent says so unprompted, before the work starts. In trials, agents then often stopped to ask instead of making the requested change first.
+- G4: the overview the README points to has to agree with the code, and decisions with their reasons belong in the repository's docs, not only in the reply or private memory.
+- L4 now also covers the byte budget (from C4), L5 names the exact client adapters, and new L7 says which tier a constraint belongs to (from C2). They load when instruction files are edited.
+- New L8 says how a project writes its own rules: like the block, with steps in a skill, and with a test or another check before any text. It carries on what C6 said about checks instead of louder wording.
+- `npm run trials` (in the source repository, not in the package) tries the rules on Claude Code or Codex and compares them with an earlier version.
+- The `canons` skill shows the user what an upgrade changes, from the CHANGELOG, before every upgrade, not only before one that counts as breaking by its number. It applies from the next upgrade on, since an upgrade follows the skill already installed. The setup prompt in the README asks for the same.
+- The Project rules comment of a newly created `AGENTS.md` says what belongs there.
+- Tests keep the block within 4 KB and each managed rule file within 3 KB per locale, and another checks that ids cited in shipped content exist.
+
+| Before | Now | Not carried over: add it to your own rules if you rely on it |
+| --- | --- | --- |
+| C1 | F3, L5 | |
+| C2 | L7 | |
+| C3 | F1, F5 | |
+| C4 | L4 | |
+| C5 | G4 | The format of the lessons file; a README that names past, present and future sections; the owner confirming the direction |
+| C6 | G4, L8 | Writing rules for docs: no history, one term per concept |
+| C7 | — | Temporary files in the temporary directory |
+| C8 | B1, F2 | Steps of an authorized task need no second confirmation |
+| C9 | B1, B2, F4 | |
+| C10 | G3, B3 | Mutually exclusive options; the client's question UI |
+| C11 | G3 | |
+| C12 | G3, introduction to the boundaries | |
+| C13 | G4 | The fields of a handoff file |
+| C14 | G4 | The archive verdict; the durable re-test list for work shipped before it was verified |
+| C15 | G1, G4 | Reviewing your own output; two layers of checks; no hollow tests |
+| C16 | F2 | Which text uses the UI language and which the developer language |
+| C17 | F2 | Default directories (the project settings of a new `AGENTS.md` still name them); three-letter names |
+| C18 | — | Naming after neighbours; provisional names kept out of identifiers |
+| C19 | G1 | Reviewing all call sites first; recording sync points |
+| C20 | B2 | Confirming where a sibling repository is; `repo:path` references |
+| C21 | B3 | |
+| C22 | G2, B3 | A one-off request is not a standing rule |
+| C23 | — | Sub-agents for long work; hourly progress reports |
+| C24 | G3 | Supplements in a file |
+| C25 | G1 | |
+| C26 | B4 | |
+| C27 | G1 | Shared databases, interfaces and configuration change by addition |
+| C28 | B4 | What belongs in environment variables |
+| C29 | Introductions to the block and the boundaries | Trying another approach before stopping; weighing pushback on its evidence |
+| C30 | G2 | |
 
 ## 0.3.2 (2026-12-25)
 

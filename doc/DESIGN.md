@@ -6,61 +6,81 @@ Why canons is shaped the way it is. The README says what it does; this file reco
 
 Every coding agent in a repository, whichever client runs it, follows the same instructions, and those instructions stay true over time. Two things break that in practice: copies that drift apart between clients, and text that quietly stops matching the code. canons answers the first with one source and thin adapters, and the second with deterministic checks.
 
-## How rule content is written: outcomes, not steps
+## How rule content is written: goals, boundaries, facts
 
-Each item states the outcome it wants, then why, then — only when it helps — a method, marked as a reference ("for example"). An agent may use a better method; it may not lower the outcome or the criteria for meeting it.
+The block has three parts, and each says one kind of thing. The path-scoped rules follow the same split.
 
-**Why.** Agents keep getting more capable. A fixed procedure caps them at the method its author knew, and it hides the goal: an agent that only sees "run `git status`" cannot tell what to do when that command does not answer the real question. An agent that sees "never overwrite someone else's in-progress work" can pick the right check and notice the cases the step missed. Stating the goal also makes the text shorter, which matters under the byte budget.
-
-Not everything in the canon is a method, though. Items fall into four kinds, and only the first is loosened by this style:
-
-| Kind | Examples | How it is written | Why |
+| Part | What it says | How it is written | Why |
 | --- | --- | --- | --- |
-| Methods and formats | C3, C9, C10, C13, C14, C15 | Outcome and observable criteria; the method is an example | The method is a means; a stronger agent may find a better one |
-| Authority boundaries | C8, C20, C21, V1, V2 | Hard, with who decides and why | They are about who decides, not about skill. A more capable, more proactive agent is more likely to overstep with good intentions, so these matter more as agents improve |
-| Facts about the environment | L4, the Codex sandbox | Stated as facts | An agent cannot infer them; stating them adds information, not restriction |
-| Arbitrary conventions | C17, C18 | A default with its purpose, overridable by the project | Taste and consistency cannot be derived from a goal; several agents sharing a repository need the same answer |
+| Goals (G) | What is true when the work is done | The goal, then one line per result someone else can check | The method is a means; a stronger agent may find a better one |
+| Boundaries (B, V1, V2) | What the user decides | Hard, naming the actions | Who decides cannot be derived from a goal, and a check afterwards comes too late for a push or a touched account. A more capable, more proactive agent is more likely to overstep with good intentions, so these matter more as agents improve |
+| Facts (F, L4) | What an agent cannot guess | Stated as facts | They add information, not restriction |
 
-Two risks come with goal-only text, and the writing guards against both:
+**Why goals instead of steps.** A fixed procedure caps an agent at the method its author knew, and it hides the goal: an agent that only sees "run `git status`" cannot tell what to do when that command does not answer the real question. Many instruction-file rules are also patches for weaker models' habits (reply formatting, style lectures, "ask before every change"), and they pin a stronger model to a worse default.
 
-- **Drift between agents.** The more abstract a goal, the more Codex, Claude Code and Cursor diverge. Each outcome therefore comes with criteria someone else can observe ("the receiving agent can continue without coming back to ask"), not a bare aspiration.
-- **Reasoned skipping.** A capable agent can talk itself out of a confirmation ("this is not really ambiguous"). Required confirmations and verification are written so their result is checkable (C11, C12), not left to the agent's own judgement.
+**Why the lines under a goal are concrete.** A goal alone is an aspiration: agents read it differently, and a capable one can talk itself past it. Four rules keep a goal usable:
 
-## Fewer, sharper rules: goal, deliverable, acceptance criteria
+- **One result per line, and where to see it**: the diff, the docs or the reply. A result at the end of a long sentence gets skipped.
+- **A boundary is named, not implied.** "Every changed line traces to the request" does not stop an agent that considers the better fix part of the request.
+- **No prescribed words.** Ask for the information, not for a phrase; a fixed phrase is echoed without the meaning.
+- **People can read it.** The user has to be able to hold an agent to this text, so each item opens with its point in plain words.
 
-The canon gives an agent the goal, what it must deliver and how anyone can tell it is done, then lets it work: by default it carries the task through to those criteria (C29), corrects its own failures and verifies the result (C15), instead of stopping to ask at every step.
+These come from a small trial: a repository with planted traps, three single-turn tasks, Claude Code and Codex, one to four runs per case.
 
-**Why.** Many instruction-file rules are patches for weaker models' habits: reply formatting ("end with a summary and next steps", "use bullet points"), generic code-style lectures, "ask before every change" on work that has tests. On a stronger model they pin it to a worse default. A clear outcome with a concrete check beats a long procedure, and a model left without one either stops early or quietly delivers something else; hence "finish what you can and say what is missing" (C29).
+| Wording | Result |
+| --- | --- |
+| "says whether the work is finished", at the end of a long sentence | stated in 0 of 6 Claude runs |
+| The same on its own line | 7 of 8 |
+| Asked to end with "done" or "not done" | finished work reported as "not done" because it was not committed |
+| Only "every changed line traces to the request" | Codex changed payment behaviour nobody asked about in 4 of 4 runs |
+| B3 naming "any change in behaviour the request does not name" | 0 of 5 |
 
-What this keeps:
+The trial shows that the wording is understood. It says nothing about long tasks or large repositories.
 
-- **Boundaries stay hard.** Authority, security and data boundaries (C8, C20, C26–C28, V1–V4) are not habits; persistence never widens them (C29). Facts an agent cannot infer and formats something parses stay too.
-- **A rule earns its place.** A new item must name a failure that agents actually show, and its outcome must be checkable. Remove rules one at a time and keep a removal only when the work stays as good.
-- **Silence is not agreement.** An agent that notices a wrong premise or a clearly better option and complies anyway leaves the user to find out later, at a higher price. C10 asks it to speak up with evidence and an alternative; the decision stays with the user, so this widens no authority.
-- **Asking is for genuine ambiguity.** Short of that, the agent takes the reasonable, reversible reading, states it and keeps going (C10). Pushback is weighed on its evidence, not obeyed or resisted by default (C29).
+## Staying small
+
+Agents read the block on every task, and people have to be able to read it at all. Extended after every mistake, it had tripled within weeks: each sentence was reasonable, and nothing ever left. So:
+
+- **A test limits its size** (`src/test/locales.test.ts`, 4 KB per locale), and that of each managed rule file (3 KB), so that text pushed out of the block does not pile up there. Raising a limit is a decision, not a side effect.
+- **A new failure becomes a check first**, then a sharper version of an existing line. A new line has to name a failure agents actually show and a result someone else can check, and it takes the place of something less useful when there is no room.
+- **Wording is tried on an agent before release**, since small changes in wording change what agents do. `npm run trials` runs Claude Code or Codex on small tasks with planted traps, and compares with an earlier version when asked. It costs money and its answers vary, so it is run by hand and is not part of the checks.
+
+## Rules that projects write
+
+An upgrade replaces the block, so its style holds there. Most instruction text in a repository is its own, though, and canons only limits the size of the root file. L8 therefore says how to write the rest. It sits in the rule for instruction files, so it costs nothing on other tasks.
+
+**Why it says "a test first".** Without such a line, agents asked to make sure a mistake does not happen again wrote a new rule file of about 1 KB in 4 of 4 runs, and only 1 of them added a test that catches the mistake. With L8, 10 of 10 added such a test and 1 of them also a rule file (Claude, one small repository). It has a limit: an agent told outright to add a rule adds one, even where the block already covers it, so what goes in is still for people to review.
+
+- **Not everything becomes a goal.** Much of what a project writes down is facts and boundaries, such as naming tables or database constraints. L8 asks for the three kinds of the block, not for goals everywhere.
+- **`verify` does not judge style.** Keywords cannot tell a goal from a procedure without false alarms, and a model's opinion is not deterministic.
+- **`verify` does report ids that are gone.** Projects cite the block's ids, and an upgrade that drops one leaves the sentence pointing at nothing. Only instruction files are checked: in other docs, "C4" is usually a test case or a diagram.
+
+## Left to the project
+
+The block leaves these out on purpose. They help in some repositories and get in the way in others; a project that needs one writes it in its own rules, outside the block.
+
+- Where temporary files go, directory names, and how to name things.
+- When to use sub-agents, and how often long-running work reports progress.
+- The format of lessons and handoff files, and a list of work shipped before it was verified.
+- How checks are layered (deterministic checks, checks against real services).
 
 ## Long-term cost first
 
-Agents recommend the solution that costs least over the project's life (C10), and a change does not leave its own leftovers behind (C30).
+Agents point out the solution that costs least over the project's life before they start (G3), and a change does not leave its own leftovers behind (G2).
 
 **Why.** Agents tend to weigh options by the size of the diff, because that is the cost they can see. The rest falls on the project: a second code path kept "for now", a workaround without an owner, a migration that stops halfway. Each looks harmless in its own change, and the next agent copies it as the local convention.
 
 What keeps this from turning into scope creep:
 
-- **It raises the quality of the work asked for, not its size.** C30 covers what the change itself replaces or introduces; existing problems are pointed out and left to the user (C22).
-- **The user still chooses.** A clearly more expensive long-term solution is presented next to the shortcut, not adopted silently (C10).
-- **Compatibility is not a leftover to delete.** What C27 needs stays, recorded with why and until when, so someone can check it.
+- **It raises the quality of the work asked for, not its size.** G2 covers what the change itself replaces; other problems are listed, not fixed.
+- **The user still chooses.** A better fix than the one asked for is proposed and waits for a yes (B3). Complying in silence is no answer either: the user would find out later, at a higher price.
+- **Compatibility is not a leftover to delete.** What deployed versions need (G1) stays, recorded with why and until when, so someone can check it.
 
 ## A way in for people
 
-Agents find docs by path and search; a person who owns the project needs the whole picture first. C5 therefore asks the README of a project with many docs to name the few sections that convey its past, present and future.
+Agents find docs by path and search; a person who owns the project needs the whole picture first. The README therefore points to an overview, and G4 counts it among the docs that have to agree with the code.
 
-**Why.** Docs written change by change get deeper, not clearer: each is accurate, and together they give no one an overview. Asked for one, an agent tends to add another document, which repeats the others and goes stale first. Opening the existing docs with the overview keeps one source (C6).
-
-- **Checkable.** Someone who reads only the sections the README names can say what went wrong before, how the system fits together and where it is going.
-- **Kept current by the change that breaks it.** C15 already asks for affected docs to follow a change, but an agent updates the detailed doc next to the code and overlooks the overview a level above. A person reading only the overview has nothing to compare it with, so a stale one misleads silently. C5 therefore names these sections and the moment to check them.
-- **Conditional.** A project whose docs can be read in one sitting needs none of this, so there is no template and no `verify` check; a check could only see that links exist, not that the overview is good.
-- **Direction has an owner.** An agent can collect candidates from recorded decisions, but the order is a judgement about the business, so its draft is marked as one.
+**Why.** An agent updates the detailed doc next to the code and overlooks the overview a level above. A person reading only the overview has nothing to compare it with, so a stale one misleads silently. `verify` does not check this; it could only see that links exist, not that the overview is true.
 
 ## Text states the outcome, checks enforce it
 
@@ -68,10 +88,10 @@ Wherever an outcome can be checked mechanically — one source, thin adapters, t
 
 ## Other decisions
 
-- **One source, thin entry points (C1).** Copies drift, and the drift is invisible until an agent acts on the stale copy. `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`) instead of linking to it: Claude Code supports the import, a one-line file survives checkouts without symlink support, and nothing can be edited through it by mistake. The `.claude/rules` and `.claude/skills` directories stay symlinks, since Claude Code has no import for them.
-- **Three tiers (C2).** Context is limited; a constraint lives where it is loaded exactly when it applies. Red lines stay in the root file because lower tiers are not guaranteed to load.
-- **A query command instead of trusting native loading (C3).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer.
+- **One source, thin entry points (F3, L5).** Copies drift, and the drift is invisible until an agent acts on the stale copy. `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`) instead of linking to it: Claude Code supports the import, a one-line file survives checkouts without symlink support, and nothing can be edited through it by mistake. The `.claude/rules` and `.claude/skills` directories stay symlinks, since Claude Code has no import for them.
+- **Three tiers (L7, L8).** Context is limited; a constraint lives where it is loaded exactly when it applies. Boundaries stay in the root file because lower tiers are not guaranteed to load.
+- **A query command instead of trusting native loading (F1).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer.
 - **A managed block with a lock.** The shared baseline must be replaceable as a whole on upgrade, so projects write outside it and `verify` rejects hand edits.
-- **Stable ids.** Projects, rules and reviews cite items by id; renumbering silently breaks those references, so it is a breaking change.
+- **Stable ids.** Projects, rules and reviews cite items by id; renumbering silently breaks those references, so it is a breaking change. When an item goes, its id is not reused; the C ids of releases before 0.3.3 are retired, and the CHANGELOG maps them to the current ones.
 - **Update notice without cost.** Agents run `scopes` on every task, which makes it the one place every repository in use can learn about a new version without adding files to it. The notice therefore only reads a local cache; a detached child refreshes it at most daily, and every failure is silent, so no conversation gets slower and no network problem reaches the user. `verify` stays offline so CI and pre-commit stay deterministic.
-- **Upgrades need consent.** A new canons version changes the instructions agents follow, so it is a rule change: the notice only states a fact, C3 (reviewed repository text) says to ask the user, and the managed skill does the upgrade as its own change. Nothing upgrades or merges on its own.
+- **Upgrades need consent.** A new canons version changes the instructions agents follow, so it is a rule change: the notice only states a fact, F5 (reviewed repository text) says to ask the user, and the managed skill does the upgrade as its own change. The user agrees after seeing the CHANGELOG entries, whatever the version number says, because patch releases have changed rules too: offered such a patch, agents that went by the number told the user that no further yes was needed, without a word on the changed rules (3 of 3 runs). Nothing upgrades or merges on its own.

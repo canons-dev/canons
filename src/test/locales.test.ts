@@ -10,6 +10,9 @@ import { parseListKey } from "../rules.ts";
 const ids = (text: string) => [...text.matchAll(/\*\*([A-Z]\d+)\*\*/g)].map((m) => m[1]);
 const headings = (text: string) =>
   text.split("\n").filter((l) => /^#{1,6} /.test(l)).map((l) => l.match(/^#+/)![0].length);
+/** Number of indented lines (what can be checked) under each item. */
+const checkable = (text: string) =>
+  text.split(/^- /m).slice(1).map((item) => item.split("\n").filter((l) => l.startsWith("  - ")).length);
 
 test("every locale mirrors the English structure", () => {
   const en = loadCanon("en");
@@ -18,6 +21,7 @@ test("every locale mirrors the English structure", () => {
     const other = loadCanon(locale);
     assert.deepEqual(ids(other.block), ids(en.block), `${locale}: block ids`);
     assert.deepEqual(headings(other.block), headings(en.block), `${locale}: block headings`);
+    assert.deepEqual(checkable(other.block), checkable(en.block), `${locale}: lines under each block item`);
     assert.deepEqual([...other.rules.keys()], [...en.rules.keys()], `${locale}: rule files`);
     for (const [file, text] of en.rules) {
       const t = other.rules.get(file)!;
@@ -42,10 +46,33 @@ test("rule ids are unique and sequential per prefix", () => {
     assert.deepEqual(nums, nums.map((_, i) => i + 1), `${prefix} ids must run 1..n`);
 });
 
-test("the block statement of non-relaxable ids names existing ids", () => {
-  const en = loadCanon("en");
-  const named = en.block.split("\n").find((l) => l.includes("never relax"))!;
-  for (const id of named.match(/C\d+/g)!) assert.ok(ids(en.block).includes(id), id);
+test("ids cited in shipped rule content exist", () => {
+  for (const locale of availableLocales()) {
+    const canon = loadCanon(locale);
+    const texts = [canon.block, canon.project, ...canon.rules.values(), ...canon.skills.values()];
+    const known = new Set(texts.flatMap(ids));
+    for (const text of texts)
+      for (const [id] of text.matchAll(/\b[BCFGLV]\d+\b/g)) assert.ok(known.has(id), `${locale}: ${id}`);
+  }
+});
+
+// Every consumer's agents read the block on every task, and it grows one
+// reasonable sentence at a time. The rule files have a limit too, or what does
+// not fit in the block would pile up there. Raising a limit is a decision,
+// recorded in doc/DESIGN.md ("Staying small").
+const BLOCK_MAX_BYTES = 4096;
+const RULE_MAX_BYTES = 3072;
+
+test("the block and the rule files stay small in every locale", () => {
+  for (const locale of availableLocales()) {
+    const { block, rules } = loadCanon(locale);
+    const sizes: [string, string, number][] = [["block", block, BLOCK_MAX_BYTES]];
+    for (const [file, text] of rules) sizes.push([file, text, RULE_MAX_BYTES]);
+    for (const [name, text, max] of sizes) {
+      const bytes = Buffer.byteLength(text);
+      assert.ok(bytes <= max, `${locale}/${name}: ${bytes} bytes, over ${max}`);
+    }
+  }
 });
 
 // Shipped content must stay project-neutral. The deny-list holds sha256

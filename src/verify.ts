@@ -129,6 +129,32 @@ function wordingWarnings(file: string, text: string): string[] {
   return out;
 }
 
+/** C1–C30, the block's ids before 0.3.3. An upgrade removes what they pointed to. */
+const RETIRED_ID_RE = /(?<![\w./#-])C(?:[1-9]|[12]\d|30)(?![\w-]|\.\w)/g;
+
+/**
+ * Citations of retired ids in project instruction text, one warning per file. An
+ * id that the project itself defines (`**C4**`) is its own.
+ */
+function retiredIds(texts: [string, string][]): string[] {
+  const own = new Set(texts.flatMap(([, text]) => [...text.matchAll(/\*\*(C\d+)\*\*/g)].map((m) => m[1]!)));
+  const out: string[] = [];
+  for (const [file, text] of texts) {
+    const cited = new Map<string, number>();
+    text
+      .replace(FENCE_RE, (fence) => fence.replace(/[^\n]/g, ""))
+      .split("\n")
+      .forEach((line, i) => {
+        for (const [id] of line.matchAll(RETIRED_ID_RE)) if (!own.has(id) && !cited.has(id)) cited.set(id, i + 1);
+      });
+    if (cited.size)
+      out.push(
+        `${file}: cites ${[...cited].map(([id, line]) => `${id} (line ${line})`).join(", ")}, which the canons block no longer has; the 0.3.3 entry of the canons changelog lists what replaces each`,
+      );
+  }
+  return out;
+}
+
 /** Paths among `paths` (repo-relative) that git ignores; they may legitimately be absent. */
 function ignoredPaths(root: string, paths: string[]): Set<string> {
   if (!paths.length) return new Set();
@@ -272,7 +298,7 @@ export function verify(root: string, options: VerifyOptions = {}): VerifyResult 
     const bytes = Buffer.byteLength(text, "utf8");
     if (bytes > config.budget)
       errors.push(
-        `${ROOT_FILE} is ${bytes} bytes, over the ${config.budget}-byte budget; trim it or move rationale into docs (never drop red lines)`,
+        `${ROOT_FILE} is ${bytes} bytes, over the ${config.budget}-byte budget; trim it or move rationale into docs (never drop boundaries)`,
       );
     try {
       const block = extractBlock(text);
@@ -451,7 +477,7 @@ export function verify(root: string, options: VerifyOptions = {}): VerifyResult 
     }
   }
 
-  // 7. Project instruction text (managed content aside): scripts and paths that exist, wording.
+  // 7. Project instruction text (managed content aside): scripts, paths and ids that exist, wording.
   const projectText: [string, string][] = [];
   for (const file of instructionFiles) {
     const text = readFileSync(resolve(root, file), "utf8").replace(/\r\n/g, "\n");
@@ -465,6 +491,7 @@ export function verify(root: string, options: VerifyOptions = {}): VerifyResult 
     projectText.push([file, readFileSync(resolve(root, file), "utf8")]);
   for (const [file, text] of projectText)
     warnings.push(...staleReferences(root, file, text), ...wordingWarnings(file, text));
+  warnings.push(...retiredIds(projectText));
 
   return { errors, warnings };
 }

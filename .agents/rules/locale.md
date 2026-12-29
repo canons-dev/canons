@@ -6,6 +6,6 @@ paths:
 # Shipped rule content
 
 - English under `src/canon/core/locales/en/` is the source of truth; every other locale mirrors its files, `paths`, ids and heading levels (`src/test/locales.test.ts`).
-- Ids (`**C1**`, `**L1**`, `**V1**`) are stable and run 1..n per prefix; renumbering or tightening a red line is a breaking change. State the semver level in the PR (see [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)).
-- Write each item as outcome, reason, then an optional method marked as an example; authority boundaries stay hard and say who decides. A new item names a failure agents actually show and a result someone else can check; no rules that only shape replies or style. Reasons and the four kinds of item: [DESIGN.md](../../doc/DESIGN.md).
+- Ids (`**G1**`, `**B1**`, `**F1**`, `**L1**`, `**V1**`) are stable and run 1..n per prefix; renumbering or tightening a boundary is a breaking change. State the semver level in the PR (see [CONTRIBUTING.md](../../.github/CONTRIBUTING.md)).
+- In the block, a goal (G) has one line per result someone else can check, saying where to see it; a boundary (B) names the actions the user decides; a fact (F) is something an agent cannot guess. A new failure becomes a check first, then a sharper existing line; the block and the rule files stay under the limits their test sets. Try new wording on an agent before release (`npm run trials`). Reasons: [DESIGN.md](../../doc/DESIGN.md).
 - Write for any repository: no product names, brands, internal tools or stack-specific advice in `core`.

@@ -20,7 +20,7 @@ export type Client = (typeof CLIENTS)[number];
 export const RUNNERS = ["local", "npx"] as const;
 export type Runner = (typeof RUNNERS)[number];
 
-/** Where the real rules and skills live; client adapters link here (C1). */
+/** Where the real rules and skills live; client adapters link here (L5). */
 export const RULES_DIR = ".agents/rules";
 export const SKILLS_DIR = ".agents/skills";
 

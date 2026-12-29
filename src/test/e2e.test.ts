@@ -85,7 +85,7 @@ test("scopes: project and managed rules, recursive, --changed without HEAD", () 
 test("hand edits to managed content are caught by verify and refused by update", () => {
   const root = synced();
   const agents = join(root, "AGENTS.md");
-  writeFileSync(agents, readFileSync(agents, "utf8").replace("**C8**", "**C8** (edited)"));
+  writeFileSync(agents, readFileSync(agents, "utf8").replace("**B1**", "**B1** (edited)"));
   assert.match(errorsOf(root), /edited by hand/);
   assert.throws(() => update(root), /local edits/);
   update(root, { force: true });
@@ -108,8 +108,8 @@ test("Codex hazards: AGENTS.override.md and the 32 KiB chain", () => {
   assert.match(errorsOf(root), /AGENTS\.override\.md: Codex reads it instead/);
   rmSync(join(root, "AGENTS.override.md"));
   mkdirSync(join(root, "src/deep"), { recursive: true });
-  writeFileSync(join(root, "src/AGENTS.md"), "a".repeat(14 * 1024));
-  writeFileSync(join(root, "src/deep/AGENTS.md"), "b".repeat(14 * 1024));
+  writeFileSync(join(root, "src/AGENTS.md"), "a".repeat(16 * 1024));
+  writeFileSync(join(root, "src/deep/AGENTS.md"), "b".repeat(16 * 1024));
   assert.match(errorsOf(root), /AGENTS\.md \+ src\/AGENTS\.md \+ src\/deep\/AGENTS\.md = \d+ bytes/);
 });
 
@@ -543,7 +543,37 @@ renamed 2026-01-01 inside a fence is fine
     warnings.filter((w) => pattern.test(w)).map((w) => Number(/^AGENTS\.md:(\d+)/.exec(w)![1]));
   const text = readFileSync(agentsPath, "utf8").split("\n");
   const lineOf = (needle: string) => text.findIndex((l) => l.includes(needle)) + 1;
-  assert.deepEqual(lines(/cites CLAUDE\.md/), [lineOf("Git flow")], "one warning per line, with the real line number");
+  assert.deepEqual(lines(/cites CLAUDE\.md/), [lineOf("Git flow: see")], "one warning per line, with the real line number");
   assert.deepEqual(lines(/dated history/), [lineOf("renamed on"), lineOf("起改为")]);
   assert.ok(!warnings.some((w) => w.includes("canons:begin")));
+});
+
+test("verify warns about citations of retired block ids in project instructions", () => {
+  const root = synced();
+  const agentsPath = join(root, "AGENTS.md");
+  const rulePath = join(root, ".agents/rules/apis.md");
+  const retired = () => verify(root).warnings.filter((w) => w.includes("no longer has"));
+  assert.deepEqual(retired(), [], "the managed content itself cites none");
+
+  writeFileSync(
+    agentsPath,
+    `${readFileSync(agentsPath, "utf8")}
+- 提交按 C8；汇报见C14。
+- Commits follow C8 as well.
+- Not ids: C31, C4-model, doc/C5.md, C6.1, PC7, B1.
+
+\`\`\`text
+C9 inside a fence is fine
+\`\`\`
+`,
+  );
+  writeFileSync(rulePath, `${readFileSync(rulePath, "utf8")}\n- Keep C27 in mind.\n`);
+  const line = readFileSync(agentsPath, "utf8").split("\n").findIndex((l) => l.includes("提交按")) + 1;
+  const found = retired();
+  assert.equal(found.length, 2, found.join("\n"));
+  assert.ok(found[0]!.startsWith(`AGENTS.md: cites C8 (line ${line}), C14 (line ${line}), which`), found[0]);
+  assert.match(found[1]!, /^\.agents\/rules\/apis\.md: cites C27 \(line \d+\), which/);
+
+  writeFileSync(rulePath, `${readFileSync(rulePath, "utf8")}- **C8** Our own rule.\n- **C14** Another.\n- **C27** And one more.\n`);
+  assert.deepEqual(retired(), [], "ids the project defines are its own");
 });
