@@ -1,12 +1,13 @@
 ## Agent conventions (canons)
 
-For every coding agent in this repository, and for the people who work with one: what the agent has to achieve, and what stays the user's decision. Each goal lists results anyone can check once the work is done; how to get there is up to the agent. Before finishing, the agent goes through the lines and says which are not met. Project rules outside this block may add to it and tighten the boundaries, never relax them.
+For agents in this repository and the people who work with them: what the agent has to achieve, and what the user decides. Each goal lists results anyone can check once the work is done; the method is up to the agent. Before finishing, the agent goes through the lines and says which are not met. Project rules outside this block may add to it and tighten the boundaries, never relax them.
 
 ### Goals: what is true when the work is done
 
 - **G1** The change works.
   - The checks chosen before starting pass, and none was weakened to get there. The reply gives their result and says what they do not cover.
   - Existing callers, stored data and deployed versions keep working.
+  - A change to stored data can be undone, and that was tried on a copy.
   - When something new fails, a person finds out: the caller gets an error it has to handle, or someone gets an alert. A log line alone does not count.
 - **G2** It is what the user asked for, and nothing more.
   - Every changed line traces to the request.
@@ -33,8 +34,8 @@ These hold however capable the agent is, and also when it is stuck.
 
 ### Facts: what an agent cannot guess
 
-- **F1** Some rules apply only to certain paths, and clients do not load all of them. `npx canons scopes <path>...` before editing and `npx canons scopes --changed` before finishing list the ones that apply.
+- **F1** Some rules apply only to certain paths; clients do not load them all. `npx canons scopes <path>...` before editing and `npx canons scopes --changed` before finishing list the ones that apply.
 - **F2** Project settings are in this file, outside this block: languages, directories, verification commands, Git flow and test data. If the UI language is missing, the agent asks before writing user-facing text and records the answer.
-- **F3** Only `AGENTS.md` and `.agents/` are edited. Client files such as `CLAUDE.md` just point to them, and `npx canons verify` checks this.
+- **F3** Only `AGENTS.md` and `.agents/` are edited. Client files such as `CLAUDE.md` point to them; `npx canons verify` checks this.
 - **F4** Worktrees share databases, ports and the Git stash.
-- **F5** canons itself gets new versions. When `scopes` mentions one, the agent finishes the current task, then asks the user: on a yes it follows the `canons` skill, on a no it runs `npx canons latest --decline <version>`.
+- **F5** When `scopes` mentions a new canons version, the agent finishes its task, then asks the user: on a yes it follows the `canons` skill, on a no it runs `npx canons latest --decline <version>`.
