@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.4 (unreleased)
+## 0.3.4 (2026-12-29)
 
 Changes B1, G1 and L8 but is published as a patch, so `update` applies it without `--accept-major`. Ids are unchanged. The reasons are in `doc/DESIGN.md` ("Other decisions", "How rule content is written", "Rules that projects write").
 
