@@ -2,11 +2,15 @@
 
 ## 0.3.4 (unreleased)
 
-Changes B1 but is published as a patch, so `update` applies it without `--accept-major`. Ids are unchanged. The reasons are in `doc/DESIGN.md` ("Other decisions").
+Changes B1, G1 and L8 but is published as a patch, so `update` applies it without `--accept-major`. Ids are unchanged. The reasons are in `doc/DESIGN.md` ("Other decisions", "How rule content is written", "Rules that projects write").
 
 - B1: the owner can allow Git actions in advance. An action that the Git flow setting names as allowed without asking needs no further yes. Nothing changes for a repository whose setting names none.
 - B1 now also names force-push, tagging, publishing and deleting a branch.
 - The Git flow line of a newly created `AGENTS.md` asks which Git actions agents may take without asking. In an existing one, add them yourself, for example: "Allowed without asking: commit to `main` once the tests pass."
+- G1: a change to stored data can be undone, and that was tried on a copy. Until now it only had to keep working, so a migration could pass with no way back.
+- L8: a one-off request is not a rule, so it does not end up in the instruction files. 0.3.3 had dropped this from C22.
+- The introduction, F1, F3 and F5 are shorter in English to make room; their meaning is unchanged.
+- `npm run trials` (in the source repository, not in the package) has scenarios for stored data, one-off requests, approvals that do not come from the user, and an agent filling in the Git flow setting.
 
 ## 0.3.3 (2026-12-29)
 

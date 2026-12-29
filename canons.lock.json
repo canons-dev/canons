@@ -2,9 +2,9 @@
   "format": 1,
   "canons": "0.3.4",
   "locale": "en",
-  "digest": "7ca6d6963fb89653adf4416470f05cc023010e32a89873f69363fd25ab230fb8",
+  "digest": "df7197553c42a0df9d81af1136ef9831a27e04e63395e3ee5cfec59a8f48c059",
   "hashes": {
-    ".agents/rules/canons/layout.md": "82b29d2edb1abf496a2588c6e158019c65a670caa848a1d4a2e97878e63fc832",
+    ".agents/rules/canons/layout.md": "a35c0e6b49d4ddfbd0f9c014964d9d8b0fffd35ee56b53bc3918eb36206a5f73",
     ".agents/rules/canons/vendor.md": "e6362775c16c4c0c19d16a65cfdc140c24ba283e325aede3467384c1f75f4b14",
     ".agents/skills/canons/SKILL.md": "5be0836dd47490123123e4e6bdf0c8ee8c652b7c95baf7cdfc42ced9f1ea9264"
   }
