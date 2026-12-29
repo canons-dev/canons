@@ -1,6 +1,6 @@
 ## Project settings
 
-<!-- Read by the canons block (C8, C15, C16, C17, C26). Keep each line short and current. -->
+<!-- Read by the canons block (F2). Keep each line short and current. -->
 
 - UI language: not recorded yet. Confirm it with the developer, then replace this line.
 - Developer language: not recorded yet; the system language applies.
@@ -11,4 +11,4 @@
 
 ## Project rules
 
-<!-- Project-specific red lines, stack, naming and verification commands go here, outside the canons block. -->
+<!-- What only this project knows, outside the canons block: results to check, boundaries, and facts such as stack and naming. Steps go in a skill. -->

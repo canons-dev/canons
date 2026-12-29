@@ -22,6 +22,7 @@
     "bundle": "node src/build.ts",
     "typing": "tsc -p tsconfig.json",
     "checks": "node --test \"src/test/**/*.test.ts\"",
+    "trials": "node src/test/trials.ts",
     "prepack": "npm run bundle"
   },
   "repository": {
