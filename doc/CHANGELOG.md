@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.3 (unreleased)
+## 0.3.3 (2026-12-29)
 
 This release rewrites the managed block around goals and retires every C id. By the rules in the README that is a breaking change, but it is published as a patch, so `update` applies it without `--accept-major`. Read this entry before upgrading, review the new block afterwards, and replace C ids cited in your own rules and docs using the table below. `verify` now warns about them in instruction files (`AGENTS.md`, rules, skills), so `verify --strict` fails until they are replaced; search your other docs yourself. One of them may be the comment `create` once wrote under Project settings; it now reads "Read by the canons block (F2)". The reasons are in `doc/DESIGN.md` ("How rule content is written", "Staying small").
 
