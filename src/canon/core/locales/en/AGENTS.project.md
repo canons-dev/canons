@@ -5,7 +5,7 @@
 - UI language: not recorded yet. Confirm it with the developer, then replace this line.
 - Developer language: not recorded yet; the system language applies.
 - Verification: not recorded yet. Record the exact build, test and lint commands and how to run a single test.
-- Git flow: not recorded yet. Record the base branch, PR target, branch prefix and who merges.
+- Git flow: not recorded yet. Record the base branch, PR target, branch prefix, who merges, and which Git actions agents may take without asking (none unless listed).
 - Test data: not recorded yet. Record the test accounts and data that tests and verification may use.
 - Directory layout: `src/` source, `doc/` docs, `tmp/` temporary files (git-ignored).
 
