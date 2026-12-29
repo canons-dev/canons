@@ -26,7 +26,7 @@ For every coding agent in this repository, and for the people who work with one:
 
 These hold however capable the agent is, and also when it is stuck.
 
-- **B1** Git history is shared. Commit, push, merge, rebase, reset, stash and opening a PR happen only when the user says so. Work starts from the latest upstream; fast-forwarding to it or branching from it needs no permission.
+- **B1** Git history and releases are shared. Commit, push, force-push, merge, rebase, reset, stash, tag, publish, open a PR or delete a branch only when the user says so, or the Git flow setting names it as allowed without asking. Work starts from the latest upstream; fast-forwarding or branching from it needs no permission.
 - **B2** Other people's work stays untouched unless the user agrees: uncommitted changes the agent did not make, files another session is editing, other repositories.
 - **B3** Changes the user did not ask for are proposed, and wait for a yes: a new top-level dependency, anything the project has deferred or declined, and any change in behaviour the request does not name, even when it is the better fix.
 - **B4** Real users and secrets stay out of it. Tests use only the designated test data and accounts; secrets never go into code, docs or instruction files.

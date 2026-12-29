@@ -53,7 +53,7 @@ npx canons verify
 
 The package installs a `canons` command; install it as a dev dependency so that `npx canons`, which the managed rules tell agents to run, resolves to the pinned local copy. In a repository without `package.json`, run `npx -y @canons-dev/canons@latest create` instead: `create` then picks the `npx` runner, and the managed rules name the exact published version (see `runner` below). `create` creates `canons.json`, inserts the managed block into `AGENTS.md` (creating it if needed), writes the managed rules to `.agents/rules/canons/`, writes the Claude Code entry points (`CLAUDE.md` importing `AGENTS.md`, and links for `.claude/rules` and `.claude/skills`) and writes `canons.lock.json`. Commit all of them.
 
-A newly created `AGENTS.md` also gets a **Project settings** section. The managed rules point agents to it: the UI language (agents confirm it with you before writing user-facing text if it is missing), the developer language, the Git flow, the verification commands, the test data agents may use, and the directory layout. In an existing `AGENTS.md`, add the same section outside the canons block.
+A newly created `AGENTS.md` also gets a **Project settings** section. The managed rules point agents to it: the UI language (agents confirm it with you before writing user-facing text if it is missing), the developer language, the Git flow (including which Git actions agents may take without asking; none unless you list them), the verification commands, the test data agents may use, and the directory layout. In an existing `AGENTS.md`, add the same section outside the canons block.
 
 Then add your own rules:
 

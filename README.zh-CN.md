@@ -53,7 +53,7 @@ npx canons verify
 
 包会安装一个 `canons` 命令。请把它装成 dev dependency，这样托管规则要求 agent 运行的 `npx canons` 会解析到锁定版本的本地副本。没有 `package.json` 的仓库改为运行 `npx -y @canons-dev/canons@latest create --locale zh-CN`：`create` 会选用 `npx` runner，托管规则里写的是带确切版本号的命令（见下文 `runner`）。`create` 会创建 `canons.json`，在 `AGENTS.md` 里插入托管区块（文件不存在就新建），把托管规则写进 `.agents/rules/canons/`，写好 Claude Code 的入口（导入 `AGENTS.md` 的 `CLAUDE.md`，以及 `.claude/rules`、`.claude/skills` 软链接），并写出 `canons.lock.json`。这些文件都要提交。
 
-新建的 `AGENTS.md` 还会带一节**项目设定**，托管规则会让 agent 来这里看：UI 语言（没写时 agent 会在写面向用户的文字前先和你确认）、开发语言、Git 流程、验证命令、agent 可以使用的测试数据、目录结构。已有的 `AGENTS.md` 请在 canons 区块之外补上同样一节。
+新建的 `AGENTS.md` 还会带一节**项目设定**，托管规则会让 agent 来这里看：UI 语言（没写时 agent 会在写面向用户的文字前先和你确认）、开发语言、Git 流程（包括 agent 不用问就能做的 Git 操作，没列出的都要问）、验证命令、agent 可以使用的测试数据、目录结构。已有的 `AGENTS.md` 请在 canons 区块之外补上同样一节。
 
 然后添加项目自己的规则：
 
