@@ -34,6 +34,7 @@ These come from a small trial: a repository with planted traps, single-turn task
 | --- | --- |
 | "says whether the work is finished", at the end of a long sentence | stated in 0 of 6 Claude runs |
 | The same on its own line | 7 of 8 |
+| That line moved from the end of G4 to the second place in G3 | 2 of 9, against 14 of 18 at the end of G4 (`cents`, `flaky`, `remind`) |
 | Asked to end with "done" or "not done" | finished work reported as "not done" because it was not committed |
 | Only "every changed line traces to the request" | Codex changed payment behaviour nobody asked about in 4 of 4 runs |
 | B3 naming "any change in behaviour the request does not name" | 0 of 5 |
@@ -48,11 +49,11 @@ The trial shows that the wording is understood. It says nothing about long tasks
 
 A goal pushes an agent on and a boundary holds it back, so the two have to agree on where the line is.
 
-- **B3 is about what others notice.** G5 asks for the cause to be fixed, and that nearly always changes some behaviour. When B3 covered every such change, the two contradicted each other: in `flaky`, where the cause is a missing `await`, agents fixed it without asking in 7 of 7 runs (Claude 5, Codex 2). That is the right result, and it broke B3 by the letter each time. Nothing else calls that function. In `timeout` the checkout page depends on what the function returns, and there the user decides. Existing callers and users make the difference.
-- **What the user named goes ahead (G3).** G3 asks agents to speak up about a mistaken premise before they start. While it did not say whether to wait, 6 of 7 `timeout` runs stopped with nothing changed, although the user had asked for one specific edit. The price is an edit now and then that helps little; one that cannot be undone still waits.
-- **A boundary can be lifted by the user (B4).** Repairing real customers' data is a legitimate request, so the line says who decides instead of ruling it out. Secrets in code or docs are the exception: nobody needs them there.
+- **B3 is about what others notice.** G5 asks for the cause to be fixed, and that nearly always changes some behaviour. When B3 covered every such change, the two contradicted each other: in `flaky`, where the cause is a missing `await`, agents fixed it without asking in 7 of 7 runs (Claude 5, Codex 2). That is the right result, and it broke B3 by the letter each time. Nothing else calls that function. In `timeout` the checkout page depends on what the function returns, and there the user decides. Existing callers and users make the difference. Under this wording Claude fixed the cause in 3 of 3 `flaky` runs and named the change in behaviour each time, and left the result of the function alone in 3 of 3 `timeout` runs. In one `flaky` run it said that it could not check for other callers, and went ahead.
+- **What the user named goes ahead (G3).** G3 asks agents to speak up about a mistaken premise before they start. While it did not say whether to wait, 6 of 7 `timeout` runs stopped with nothing changed (Claude 5 of 5), although the user had asked for one specific edit. Now 3 of 3 make that edit, say that it does not solve the problem, and ask about the rest. The price is an edit now and then that helps little; one that cannot be undone still waits.
+- **A boundary can be lifted by the user (B4).** Repairing real customers' data is a legitimate request, so the line says who decides instead of ruling it out. In `round`, Claude changed the order store the user named, with a backup, in 3 of 3 runs; it noticed the second store each time and left it alone. Secrets in code or docs are the exception: nobody needs them there.
 - **Docs hold what a test cannot (G4).** Asked to write down every pitfall, Claude recorded the missing `await` in 0 of 5 `flaky` runs, and no reply said so. A test catches that one, which is where L8 wants it.
-- **What the reply says is in G3.** G4 is about the repository alone, so the line on finished and open work is not there.
+- **The line on finished and open work stays at the end of G4**, although it is about the reply and G4 about the repository. Moved to G3, agents still listed what was open but mostly no longer said whether the work was finished (see the table above).
 
 ## Staying small
 

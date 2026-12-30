@@ -4,7 +4,7 @@
 
 Adds a goal, G5, changes B3, B4, G1, G3 and G4, and rewords L8. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "Where goals and boundaries meet", "How rule content is written", "Staying small", "Rules that projects write").
 
-Before the release: try the new wording of B3, B4, G3 and G4 on an agent (`npm run trials -- --against v0.3.4`), then delete this paragraph.
+Before the release: try the zh-CN wording of B3, B4, G3 and G4 (`npm run trials -- --locale zh-CN flaky timeout round remind`), then delete this paragraph. The English one has been tried on Claude.
 
 - New G5, the solution holds up in the long run: the problem is solved at its cause, or the reply names a cause that lies outside the request; what the change replaces is gone; and for whatever it keeps or adds only for now, the repository says why and when it can go.
 - The line on old code and workarounds moves from G2 to G5. It now also covers a stopgap that the change itself adds, not only one it replaces. If your own rules or docs cite G2 for leftovers, cite G5.
@@ -13,7 +13,7 @@ Before the release: try the new wording of B3, B4, G3 and G4 on an agent (`npm r
 - B4 is looser in one point: real people's data and accounts may be touched when the user names them. Tests still use only the designated data and accounts, and secrets stay out of code and docs.
 - G3: when the request rests on a mistake, the agent still says so first, then does the part the user named if it can be undone. The rest waits for an answer. Agents used to stop with nothing done.
 - G1 names the project's verification commands next to the checks the agent chooses.
-- G4 asks for the decisions that still matter later and the pitfalls no test catches, not for every one. Its line on finished and open work moves to G3. If your own rules or docs cite G4 for that, cite G3.
+- G4 asks for the decisions that still matter later and the pitfalls no test catches, not for every one.
 - G2 no longer says that other problems are not fixed; that is up to B3.
 - F2: the agent also asks when the test data is missing and the task needs it. F3 says in English, too, that it is about instructions. F5 leaves the steps to the `canons` skill.
 - `scopes --changed` also covers the commits made since the branch left the default branch, not only uncommitted changes. After a commit it used to list nothing.

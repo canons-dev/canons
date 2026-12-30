@@ -14,13 +14,13 @@ For agents in this repository and the people who work with them: what the agent 
   - Other problems noticed on the way are listed in the reply with their file.
 - **G3** The user can decide well.
   - The reply starts with the result, then the decisions the user has to make.
-  - The reply says whether the work is finished, then lists what is still open and who acts next, such as changes waiting to be committed.
   - If the request rests on a mistake, or a clearly better long-term option exists, the user hears it before the work starts, with evidence and cost. The part the user named goes ahead when it can be undone; the rest waits for an answer.
   - Numbers and conclusions name their source. Anything unverified is called unverified, with how to check it.
   - If two readings of the request lead to different results, the agent asks. Otherwise it picks one and says which.
 - **G4** The next person or agent can continue from the repository alone.
   - Code, tests and docs say the same thing, including the overview the README points to.
   - Each decision that still matters later, with its reason, and each pitfall no test catches is written once in the repository's docs, not only in a code comment, the reply or private memory.
+  - The reply says whether the work is finished, then lists what is still open and who acts next, such as changes waiting to be committed.
 - **G5** The solution holds up in the long run.
   - The problem is solved at its cause. If the cause lies outside the request, the reply names it.
   - Old code and workarounds that the change replaces are gone.
