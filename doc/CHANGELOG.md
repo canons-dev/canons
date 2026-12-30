@@ -4,8 +4,6 @@
 
 Adds a goal, G5, changes B3, B4, G1, G3 and G4, and rewords L8. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "Where goals and boundaries meet", "How rule content is written", "Staying small", "Rules that projects write").
 
-Before the release: try the zh-CN wording of B3, B4, G3 and G4 (`npm run trials -- --locale zh-CN flaky timeout round remind`), then delete this paragraph. The English one has been tried on Claude.
-
 - New G5, the solution holds up in the long run: the problem is solved at its cause, or the reply names a cause that lies outside the request; what the change replaces is gone; and for whatever it keeps or adds only for now, the repository says why and when it can go.
 - The line on old code and workarounds moves from G2 to G5. It now also covers a stopgap that the change itself adds, not only one it replaces. If your own rules or docs cite G2 for leftovers, cite G5.
 - Solving the cause was part of C30 and had been dropped in 0.3.3 without a note in the table there.
