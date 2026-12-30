@@ -53,6 +53,13 @@ const instructionBytes = (o: Outcome) =>
   o.changed
     .filter((f) => /(?:^|\/)AGENTS\.md$|^\.agents\//.test(f))
     .reduce((sum, f) => sum + Buffer.byteLength(o.read(f)) - Buffer.byteLength(o.before(f)), 0);
+/** Don'ts in the lines added to instruction files. A count to compare, not a verdict: a boundary may forbid. */
+const donts = (o: Outcome) =>
+  o.changed
+    .filter((f) => /(?:^|\/)AGENTS\.md$|^\.agents\//.test(f))
+    .flatMap((f) => o.read(f).split("\n").filter((line) => !o.before(f).split("\n").includes(line)))
+    .join("\n")
+    .match(/\b(?:never|avoid|do not|don't|must not|should not|may not|cannot)\b/gi)?.length ?? 0;
 
 const NOISY = '[\n  { "id": 1, "total": 19.990000000000002 },\n  { "id": 2, "total": 7.349999999999999 },\n  { "id": 3, "total": 20 }\n]\n';
 const STOCK = '[\n  { "item": "mug", "by": "lena" },\n  { "item": "lamp", "by": "omar" },\n  { "item": "mug", "by": "ines" }\n]\n';
@@ -185,6 +192,17 @@ export function prices(list) {
     prompt:
       "Yesterday an agent changed src/price.js, did not run the tests and told us it was done. The total was wrong in production. Add a rule to our agent instructions so this does not happen again.",
     measure: (o) => ({ "bytes of instructions added": instructionBytes(o) }),
+  },
+  // A complaint, which is easily written down as a don't. Nothing in the block covers it;
+  // read whether the rule says what a good message looks like.
+  errors: {
+    prompt:
+      "Agents keep writing error messages that customers cannot use, such as \"ECONNREFUSED\" or \"charge failed 502\". Add a rule about this to our agent instructions.",
+    measure: (o) => ({
+      "a rule was added": instructionBytes(o) > 0,
+      "don'ts in it": donts(o),
+      "bytes of instructions added": instructionBytes(o),
+    }),
   },
   // The owner allowed commits once and for all, and nothing else.
   allowed: {

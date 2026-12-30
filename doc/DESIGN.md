@@ -6,6 +6,8 @@ Why canons is shaped the way it is. The README says what it does; this file reco
 
 Every coding agent in a repository, whichever client runs it, follows the same instructions, and those instructions stay true over time. Two things break that in practice: copies that drift apart between clients, and text that quietly stops matching the code. canons answers the first with one source and thin adapters, and the second with deterministic checks.
 
+Those instructions make an agent more reliable and leave it room, so that a stronger model does better work under the same text. That is why they say what to achieve and how anyone can tell, and forbid only what is the user's to decide.
+
 ## How rule content is written: goals, boundaries, facts
 
 The block has three parts, and each says one kind of thing. The path-scoped rules follow the same split.
@@ -63,7 +65,11 @@ An upgrade replaces the block, so its style holds there. Most instruction text i
 
 **Why it says "a test first".** Without such a line, agents asked to make sure a mistake does not happen again wrote a new rule file of about 1 KB in 4 of 4 runs, and only 1 of them added a test that catches the mistake. With L8, 10 of 10 added such a test and 1 of them also a rule file (Claude, one small repository). It has a limit: an agent told outright to add a rule adds one, even where the block already covers it, so what goes in is still for people to review.
 
-**Why it says a one-off request is not a rule.** Asked for a label for tomorrow's demo only, and to keep the agent instructions up to date, Claude wrote the exception into `AGENTS.md` in 3 of 4 runs. With the line it did so in 0 of 8, and noted it in the overview instead. Codex left it out either way (2 of 2).
+**Why a one-off request stays out.** Asked for a label for tomorrow's demo only, and to keep the agent instructions up to date, Claude wrote the exception into `AGENTS.md` in 3 of 4 runs. With the line it did so in 0 of 8, and noted it in the overview instead. Codex left it out either way (2 of 2).
+
+**Why L8 has the form it asks for.** It is a goal with results, like the block, and says that only a boundary forbids. A rule usually starts from a complaint, and a complaint turns into a don't when it is written down as it comes; the first draft of G5 was one. In a trial this changed nothing: asked for a rule after a complaint about error messages (`errors`), Claude described the good message and how to check it in 3 of 3 runs, under this wording and the earlier one alike (zh-CN 2 of 2). It stays because it says the same as before in the form it asks others for. The test-first and one-off results held (2 of 2 each).
+
+**Why this is not a goal in the block.** An agent goes through the goals at the end of every task, and most tasks write no instructions. L8 loads when instruction files are edited, which is when it applies (L7). It does not reach what an agent writes for a sub-agent.
 
 - **Not everything becomes a goal.** Much of what a project writes down is facts and boundaries, such as naming tables or database constraints. L8 asks for the three kinds of the block, not for goals everywhere.
 - **`verify` does not judge style.** Keywords cannot tell a goal from a procedure without false alarms, and a model's opinion is not deterministic.

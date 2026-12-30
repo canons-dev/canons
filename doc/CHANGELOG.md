@@ -2,13 +2,14 @@
 
 ## Unreleased
 
-Adds a goal, G5. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "How rule content is written", "Staying small").
+Adds a goal, G5, and rewords L8. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "How rule content is written", "Staying small", "Rules that projects write").
 
 - New G5, the solution holds up in the long run: the problem is solved at its cause, or the reply names a cause that lies outside the request; what the change replaces is gone; and for whatever it keeps or adds only for now, the repository says why and when it can go.
 - The line on old code and workarounds moves from G2 to G5. It now also covers a stopgap that the change itself adds, not only one it replaces. If your own rules or docs cite G2 for leftovers, cite G5.
 - Solving the cause was part of C30 and had been dropped in 0.3.3 without a note in the table there.
 - The block may now take 4.5 KB per locale instead of 4 KB. It is 4.2 KB in English and 3.9 KB in zh-CN.
-- `npm run trials` (in the source repository, not in the package) has scenarios for a symptom with its cause elsewhere and for a stopgap with an end date.
+- L8 is now itself a goal with results, and adds that only a boundary forbids: a goal describes how things are when the work is done, and where to see it. The rest of it is unchanged in meaning.
+- `npm run trials` (in the source repository, not in the package) has scenarios for a symptom with its cause elsewhere, for a stopgap with an end date and for a rule written after a complaint.
 
 ## 0.3.4 (2026-12-29)
 
