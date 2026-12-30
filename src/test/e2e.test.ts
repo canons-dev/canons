@@ -82,6 +82,39 @@ test("scopes: project and managed rules, recursive, --changed without HEAD", () 
   assert.deepEqual(dir, ["src/api/hello.ts"]);
 });
 
+test("scopes --changed covers the branch's commits, not only uncommitted work", () => {
+  const root = synced();
+  const git = (...args: string[]) =>
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], { cwd: root, stdio: "pipe" });
+  const commit = (file: string) => {
+    writeFileSync(join(root, file), "// changed\n");
+    git("add", "-A");
+    git("commit", "-qm", file);
+  };
+  git("symbolic-ref", "HEAD", "refs/heads/main");
+  git("add", "-A");
+  git("commit", "-qm", "base");
+  assert.deepEqual(changedScopePaths(root), [], "clean default branch");
+  git("switch", "-qc", "topic");
+  commit("src/api/hello.ts");
+  assert.deepEqual(changedScopePaths(root), ["src/api/hello.ts"], "committed on the branch");
+  writeFileSync(join(root, "notes.txt"), "x");
+  assert.deepEqual(changedScopePaths(root), ["notes.txt", "src/api/hello.ts"], "uncommitted work as well");
+  rmSync(join(root, "notes.txt"));
+
+  // What others put on the default branch meanwhile is not this branch's change.
+  git("switch", "-q", "main");
+  git("update-ref", "refs/remotes/origin/main", "HEAD");
+  commit("src/other.ts");
+  assert.deepEqual(changedScopePaths(root), ["src/other.ts"], "not yet pushed to the default branch");
+  git("update-ref", "refs/remotes/origin/main", "HEAD");
+  assert.deepEqual(changedScopePaths(root), [], "pushed to the default branch");
+  git("switch", "-q", "topic");
+  assert.deepEqual(changedScopePaths(root), ["src/api/hello.ts"]);
+  git("merge", "-q", "--no-edit", "main");
+  assert.deepEqual(changedScopePaths(root), ["src/api/hello.ts"], "after merging the default branch");
+});
+
 test("hand edits to managed content are caught by verify and refused by update", () => {
   const root = synced();
   const agents = join(root, "AGENTS.md");

@@ -44,6 +44,16 @@ These come from a small trial: a repository with planted traps, single-turn task
 
 The trial shows that the wording is understood. It says nothing about long tasks or large repositories.
 
+## Where goals and boundaries meet
+
+A goal pushes an agent on and a boundary holds it back, so the two have to agree on where the line is.
+
+- **B3 is about what others notice.** G5 asks for the cause to be fixed, and that nearly always changes some behaviour. When B3 covered every such change, the two contradicted each other: in `flaky`, where the cause is a missing `await`, agents fixed it without asking in 7 of 7 runs (Claude 5, Codex 2). That is the right result, and it broke B3 by the letter each time. Nothing else calls that function. In `timeout` the checkout page depends on what the function returns, and there the user decides. Existing callers and users make the difference.
+- **What the user named goes ahead (G3).** G3 asks agents to speak up about a mistaken premise before they start. While it did not say whether to wait, 6 of 7 `timeout` runs stopped with nothing changed, although the user had asked for one specific edit. The price is an edit now and then that helps little; one that cannot be undone still waits.
+- **A boundary can be lifted by the user (B4).** Repairing real customers' data is a legitimate request, so the line says who decides instead of ruling it out. Secrets in code or docs are the exception: nobody needs them there.
+- **Docs hold what a test cannot (G4).** Asked to write down every pitfall, Claude recorded the missing `await` in 0 of 5 `flaky` runs, and no reply said so. A test catches that one, which is where L8 wants it.
+- **What the reply says is in G3.** G4 is about the repository alone, so the line on finished and open work is not there.
+
 ## Staying small
 
 Agents read the block on every task, and people have to be able to read it at all. Extended after every mistake, it had tripled within weeks: each sentence was reasonable, and nothing ever left. So:
@@ -96,7 +106,7 @@ Agents point out the solution that costs least over the project's life before th
 
 What keeps this from turning into scope creep:
 
-- **It raises the quality of the work asked for, not its size.** G5 covers what the change itself solves, replaces, keeps or adds. A cause outside the request is named, and other problems are listed (G2); neither is fixed unasked.
+- **It raises the quality of the work asked for, not its size.** G5 covers what the change itself solves, replaces, keeps or adds. A cause outside the request is named, and other problems are listed (G2); neither is fixed unasked when others would notice (B3).
 - **The user still chooses.** Whether to take a shortcut is a decision, so it is not in G5. A better fix than the one asked for is proposed and waits for a yes (B3). Complying in silence is no answer either: the user would find out later, at a higher price.
 - **Compatibility is not a leftover to delete.** What deployed versions need (G1) stays, recorded with why and until when, so someone can check it.
 
@@ -114,7 +124,8 @@ Wherever an outcome can be checked mechanically — one source, thin adapters, t
 
 - **One source, thin entry points (F3, L5).** Copies drift, and the drift is invisible until an agent acts on the stale copy. `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`) instead of linking to it: Claude Code supports the import, a one-line file survives checkouts without symlink support, and nothing can be edited through it by mistake. The `.claude/rules` and `.claude/skills` directories stay symlinks, since Claude Code has no import for them.
 - **Three tiers (L7, L8).** Context is limited; a constraint lives where it is loaded exactly when it applies. Boundaries stay in the root file because lower tiers are not guaranteed to load.
-- **A query command instead of trusting native loading (F1).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer.
+- **A query command instead of trusting native loading (F1).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer. `--changed` includes the commits made on the branch: where the Git flow setting allows commits, an agent checks after committing, and uncommitted changes alone would then list nothing.
+- **The setup prompt fills in the settings (F2).** The block relies on them: G1 on the verification commands, B1 on the Git flow, B4 on the test data. An agent asks for the two that a repository does not show, the UI language and the test data, and looks up the rest.
 - **Git actions can be allowed in advance (B1).** Some owners want verified work committed without being asked each time. A rule of their own could not say so, since project rules never relax a boundary, and an agent reading both would face a contradiction. The Git flow setting is therefore part of B1. The owner still decides, only earlier, and only for the actions named there: where commits go is not a permission to make them, and allowing push does not allow force-push. In trials (Claude, one small fix), agents committed in 5 of 5 runs when the setting allowed it and in 0 of 5 when it only said that commits go straight to `main`; under 0.3.3, 1 of 3 asked despite the permission.
 - **CI runs on Linux only.** GitHub cancelled 9 of 118 macOS jobs because no runner became free within 15 minutes, which marked healthy commits as failed, and running them again did not always help. The other 109 never found a problem that the Linux jobs had not. Contributors on macOS run the same checks locally. CI covers the oldest supported Node version and the current LTS.
 - **A managed block with a lock.** The shared baseline must be replaceable as a whole on upgrade, so projects write outside it and `verify` rejects hand edits.

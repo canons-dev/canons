@@ -15,4 +15,4 @@ description: 用户同意后，把 canons（AGENTS.md 与 .agents/ 里的通用 
   3. 运行 `update`（`latest` 说是破坏性升级时加 `--accept-major`），再运行 `verify --strict` 和项目自己的检查。
 - **被挡住时**（没有网络，或沙箱保护 `.agents/`，Codex 就是这样）：说明卡在哪、用户可以怎么做，然后停下。当前任务不受影响。
 - **Git** 按 B1；同意升级不等于同意提交。
-- **汇报**按 G4，附上版本、`git diff --stat` 和验证结果。
+- **汇报**按 G3，附上版本、`git diff --stat` 和验证结果。

@@ -15,4 +15,4 @@ Outcome: the repository runs the newer canons, the upgrade lands as its own revi
   3. `update` (with `--accept-major` when `latest` calls the upgrade breaking), then `verify --strict` and the project's own checks.
 - **When blocked** (no network, or a sandbox that protects `.agents/`, as Codex's does): say what blocked you and what the user can do, then stop. The current task is not affected.
 - **Git** follows B1; agreeing to the upgrade is not agreeing to commit.
-- **Report** per G4, with the versions, `git diff --stat` and the verification results.
+- **Report** per G3, with the versions, `git diff --stat` and the verification results.

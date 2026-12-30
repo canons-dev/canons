@@ -2,14 +2,25 @@
 
 ## Unreleased
 
-Adds a goal, G5, and rewords L8. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "How rule content is written", "Staying small", "Rules that projects write").
+Adds a goal, G5, changes B3, B4, G1, G3 and G4, and rewords L8. Other ids are unchanged. The reasons are in `doc/DESIGN.md` ("Long-term cost first", "Where goals and boundaries meet", "How rule content is written", "Staying small", "Rules that projects write").
+
+Before the release: try the new wording of B3, B4, G3 and G4 on an agent (`npm run trials -- --against v0.3.4`), then delete this paragraph.
 
 - New G5, the solution holds up in the long run: the problem is solved at its cause, or the reply names a cause that lies outside the request; what the change replaces is gone; and for whatever it keeps or adds only for now, the repository says why and when it can go.
 - The line on old code and workarounds moves from G2 to G5. It now also covers a stopgap that the change itself adds, not only one it replaces. If your own rules or docs cite G2 for leftovers, cite G5.
 - Solving the cause was part of C30 and had been dropped in 0.3.3 without a note in the table there.
-- The block may now take 4.5 KB per locale instead of 4 KB. It is 4.2 KB in English and 3.9 KB in zh-CN.
+- B3 is looser: a change in behaviour the request does not name waits for a yes only when existing callers or users would notice it. Until now it covered every such change, which contradicted fixing a problem at its cause.
+- B4 is looser in one point: real people's data and accounts may be touched when the user names them. Tests still use only the designated data and accounts, and secrets stay out of code and docs.
+- G3: when the request rests on a mistake, the agent still says so first, then does the part the user named if it can be undone. The rest waits for an answer. Agents used to stop with nothing done.
+- G1 names the project's verification commands next to the checks the agent chooses.
+- G4 asks for the decisions that still matter later and the pitfalls no test catches, not for every one. Its line on finished and open work moves to G3. If your own rules or docs cite G4 for that, cite G3.
+- G2 no longer says that other problems are not fixed; that is up to B3.
+- F2: the agent also asks when the test data is missing and the task needs it. F3 says in English, too, that it is about instructions. F5 leaves the steps to the `canons` skill.
+- `scopes --changed` also covers the commits made since the branch left the default branch, not only uncommitted changes. After a commit it used to list nothing.
+- The setup prompt in the README asks for all project settings that F2 names. If your `AGENTS.md` has no verification commands, Git flow or test data under Project settings, add them.
+- The block may now take 4.5 KB per locale instead of 4 KB. It is 4.4 KB in English and 4.0 KB in zh-CN.
 - L8 is now itself a goal with results, and adds that only a boundary forbids: a goal describes how things are when the work is done, and where to see it. The rest of it is unchanged in meaning.
-- `npm run trials` (in the source repository, not in the package) has scenarios for a symptom with its cause elsewhere, for a stopgap with an end date and for a rule written after a complaint.
+- `npm run trials` (in the source repository, not in the package) has scenarios for a symptom with its cause elsewhere, for a stopgap with an end date and for a rule written after a complaint, and `timeout` also measures whether the part the user named is done.
 
 ## 0.3.4 (2026-12-29)
 
