@@ -19,7 +19,7 @@ Rule content lives in `src/canon/core/locales/<locale>/`. English is the source 
 
 - Every item starts with a stable id (`**G1**`, `**B1**`, `**F1**`, `**L1**`, `**V1**`). Ids run 1..n per prefix; renumbering is a breaking change.
 - Every locale mirrors the English files, `paths`, ids and heading levels exactly; `src/test/locales.test.ts` enforces this. Update all locales in the same pull request, or mark the translation as pending in the PR so a native speaker can follow up before release.
-- Write a goal with one line per result someone else can check, and leave the method out; name the actions a boundary covers. The block stays under 4 KB per locale and each rule file under 3 KB, which a test enforces. See [doc/DESIGN.md](../doc/DESIGN.md).
+- Write a goal with one line per result someone else can check, and leave the method out; name the actions a boundary covers. The block stays under 4.5 KB per locale and each rule file under 3 KB, which a test enforces. See [doc/DESIGN.md](../doc/DESIGN.md).
 - Try new wording on an agent: `npm run trials -- --against <last release tag>` compares it with the released rules and prints where to read the replies. It needs a signed-in `claude` or `codex` and costs money (about $0.10 per Claude run); `src/test/trials.ts` lists the options and scenarios.
 - Shipped content must stay project-neutral: no product names, brands or internal tools.
 
