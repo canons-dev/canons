@@ -21,7 +21,7 @@ agent 每犯一次错，指令文件就容易多一条规则；模型变强以�
 canons 把这个思路做进了共享基线：
 
 - **五个目标，各带可以查证的结果。** 改动真的能用，交付的就是你要的，你能据此做出好决定，换一个人也能接着做，方案长期站得住。怎么做由 agent 定。
-- **四条不放松的边界。** 模型再强，Git 历史、别人的东西和你没要的改动也由你决定，真实用户和密钥一律不碰。
+- **四条不放松的边界。** 模型再强，Git 历史、别人的东西、真实用户的数据和你没要的改动也由你决定，密钥不写进代码和文档。
 - **几条 agent 猜不到的事实**，例如客户端不会加载哪些规则。
 - **不越堆越多。** 有测试限制基线的体量；升级时整体替换，过时的规则也随之离开你的 `AGENTS.md`。
 
@@ -37,7 +37,7 @@ canons 把这个思路做进了共享基线：
 - 命令：有 package.json 就把 @canons-dev/canons@latest 装成 dev dependency，用 `npx canons`；没有就用 `npx -y @canons-dev/canons@latest`。需要 Node 22+。
 - 第一次运行 `create --locale zh-CN --adopt`（会把已有的 CLAUDE.md、.claude/rules、.claude/skills 搬到位），以后运行 `update`。然后运行 `verify`，修好它报告的问题。
 - 以下情况先问我：要在我未提交的改动上继续、升级已装的 canons（先把我现在的版本之后 CHANGELOG 里的变化归纳给我看，不管版本号怎么写）、丢弃托管内容的手工修改、删除任何东西、在沙箱外运行（Codex 沙箱保护 .agents/）。
-- AGENTS.md 里还没有项目设定时，问我 UI 语言，然后把 UI 语言、开发语言和目录结构记在 canons 区块之外。
+- AGENTS.md 缺哪项项目设定就补哪项，写在 canons 区块之外：UI 语言和 agent 可以用的测试数据来问我；开发语言、目录结构、验证命令和 Git 流程从仓库里查。我没点名的 Git 操作，不要写成不用问就能做。
 - 不改其他东西，不提交。最后告诉我改了什么、需要我做什么。
 ```
 
@@ -53,7 +53,7 @@ npx canons verify
 
 包会安装一个 `canons` 命令。请把它装成 dev dependency，这样托管规则要求 agent 运行的 `npx canons` 会解析到锁定版本的本地副本。没有 `package.json` 的仓库改为运行 `npx -y @canons-dev/canons@latest create --locale zh-CN`：`create` 会选用 `npx` runner，托管规则里写的是带确切版本号的命令（见下文 `runner`）。`create` 会创建 `canons.json`，在 `AGENTS.md` 里插入托管区块（文件不存在就新建），把托管规则写进 `.agents/rules/canons/`，写好 Claude Code 的入口（导入 `AGENTS.md` 的 `CLAUDE.md`，以及 `.claude/rules`、`.claude/skills` 软链接），并写出 `canons.lock.json`。这些文件都要提交。
 
-新建的 `AGENTS.md` 还会带一节**项目设定**，托管规则会让 agent 来这里看：UI 语言（没写时 agent 会在写面向用户的文字前先和你确认）、开发语言、Git 流程（包括 agent 不用问就能做的 Git 操作，没列出的都要问）、验证命令、agent 可以使用的测试数据、目录结构。已有的 `AGENTS.md` 请在 canons 区块之外补上同样一节。
+新建的 `AGENTS.md` 还会带一节**项目设定**，托管规则会让 agent 来这里看：UI 语言（没写时 agent 会在写面向用户的文字前先和你确认）、开发语言、Git 流程（包括 agent 不用问就能做的 Git 操作，没列出的都要问）、验证命令、agent 可以使用的测试数据（没写时同样会先问你）、目录结构。已有的 `AGENTS.md` 请在 canons 区块之外补上同样一节。
 
 然后添加项目自己的规则：
 
@@ -85,7 +85,7 @@ npx canons scopes --changed          # 我的改动适用哪些规则？
 | `canons create [--locale <code>] [--runner local\|npx] [--adopt]` | 创建 `canons.json` 并执行 `update`。`canons.json` 最后才写，被拒绝时不留下任何文件。 |
 | `canons update [--accept-major] [--force] [--adopt]` | 用已安装的版本重写托管区块、托管规则、客户端适配和 lock（不会升级 npm 包）；旧版本留下的 `CLAUDE.md` 软链接会换成导入。默认拒绝覆盖手工修改（`--force` 才覆盖），拒绝破坏性的规则升级（`--accept-major` 才放行）。所有拒绝（包括客户端文件挡路、目录不可写）都发生在写第一个文件之前。`--adopt` 把实体的 `CLAUDE.md`、`.claude/rules`、`.claude/skills` 搬进 `AGENTS.md` / `.agents/` 并换成适配；会覆盖或需要合并不同内容时拒绝。 |
 | `canons verify [--strict]` | 确定性检查；有 error 时退出码为 1（`--strict` 下 warning 也算失败）。error：托管内容、适配、字节预算、`AGENTS.md` 和规则里的链接、规则语法和 anchors，以及 Agent Skills 格式（`name` 与目录名一致、小写字母数字加单个连字符、不超过 64 字符；`description` 不超过 1024 字符）。warning：规则或 `SKILL.md` 超过 500 行、技能自带文件的引用超过一层、技能里的死链，以及托管内容之外 `npm run` 的 script 在最近的 `package.json` 里不存在、代码片段里的路径第一层目录存在但后面不存在（跳过 git 忽略的路径、`./`、`../` 开头的路径和 `仓库名:路径` 形式的跨仓引用）、把 `CLAUDE.md` 当作出处引用、引用区块里已经没有的编号，以及带日期的历史叙述（日期旁出现"改名""曾"等词）。 |
-| `canons scopes [--changed] [--effective] [--json] <路径>...` | 列出 `paths` 命中的规则。没有 `paths` 的规则是全局规则，始终列出。`--effective` 另外列出这些路径实际加载的全部指令文件（从根往下的 `AGENTS.md` 链和命中的规则）及字节数。 |
+| `canons scopes [--changed] [--effective] [--json] <路径>...` | 列出 `paths` 命中的规则。没有 `paths` 的规则是全局规则，始终列出。`--changed` 取未提交的改动，加上分支离开默认分支之后的提交（以本地 clone 知道的为准）。`--effective` 另外列出这些路径实际加载的全部指令文件（从根往下的 `AGENTS.md` 链和命中的规则）及字节数。 |
 | `canons latest [--json] [--decline <版本>]` | 对比本仓库用的版本和最新发布的版本（联网）：是否破坏性升级、CHANGELOG 在哪。有新版时退出码为 10。`--decline` 让更新提示不再提该版本。 |
 | `canons doctor` | 环境提示（软链接支持、Codex hooks、其他客户端）。 |
 
@@ -117,7 +117,7 @@ npx canons scopes --changed          # 我的改动适用哪些规则？
 
 ## 更新
 
-`canons scopes` 和 `canons doctor` 会在 stderr 用一行提示 canons 有新版本，同一版本每天最多一次。agent 每个任务都会跑 `scopes`，所以在用的仓库都能看到；F5 要求 agent 先完成当前任务再问你，你同意后按托管的 `canons` 技能（`.agents/skills/canons/SKILL.md`）升级：升级是独立的改动，没有你的话不提交。
+`canons scopes` 和 `canons doctor` 会在 stderr 用一行提示 canons 有新版本，同一版本每天最多一次。agent 每个任务都会跑 `scopes`，所以在用的仓库都能看到；F5 要求 agent 先完成当前任务，再按托管的 `canons` 技能（`.agents/skills/canons/SKILL.md`）做：先问你，你同意后才升级；升级是独立的改动，没有你的话不提交。
 
 提示不会拖慢或打断命令：命令只读 `~/.cache/canons`（或 `$XDG_CACHE_HOME`、`CANONS_CACHE_DIR`）里的一个小缓存。缓存超过一天时，起一个脱离的后台进程向 npm registry 查 `latest`（遵循 `npm_config_registry`）然后退出；失败（断网、沙箱、代理）就什么也不显示，第二天再试。stdout 和退出码不变，`verify` 从不联网。设置了 `CI`、`CANONS_NO_UPDATE_CHECK=1` 或 `"notify": false` 时关闭。
 

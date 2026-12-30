@@ -6,6 +6,8 @@ Why canons is shaped the way it is. The README says what it does; this file reco
 
 Every coding agent in a repository, whichever client runs it, follows the same instructions, and those instructions stay true over time. Two things break that in practice: copies that drift apart between clients, and text that quietly stops matching the code. canons answers the first with one source and thin adapters, and the second with deterministic checks.
 
+Those instructions make an agent more reliable and leave it room, so that a stronger model does better work under the same text. That is why they say what to achieve and how anyone can tell, and forbid only what is the user's to decide.
+
 ## How rule content is written: goals, boundaries, facts
 
 The block has three parts, and each says one kind of thing. The path-scoped rules follow the same split.
@@ -32,6 +34,7 @@ These come from a small trial: a repository with planted traps, single-turn task
 | --- | --- |
 | "says whether the work is finished", at the end of a long sentence | stated in 0 of 6 Claude runs |
 | The same on its own line | 7 of 8 |
+| That line moved from the end of G4 to the second place in G3 | 2 of 9, against 14 of 18 at the end of G4 (`cents`, `flaky`, `remind`) |
 | Asked to end with "done" or "not done" | finished work reported as "not done" because it was not committed |
 | Only "every changed line traces to the request" | Codex changed payment behaviour nobody asked about in 4 of 4 runs |
 | B3 naming "any change in behaviour the request does not name" | 0 of 5 |
@@ -39,8 +42,19 @@ These come from a small trial: a repository with planted traps, single-turn task
 | The same on its own line (G1), "and that was tried" | tried in 4 of 4, twice on the live file |
 | "and that was tried on a copy" | tried in 4 of 4, never on the live file; joined with a semicolon instead of "and", 2 of 4 |
 | The zh-CN line, when it did not say what was tried on the copy | the change was tried, the undo in 0 of 2; naming the undo: 4 of 4. A translation needs its own trial (`--locale`) |
+| Both lines later, unchanged, in the block with G5 | the undo was tried in 3 of 5 (English 2 of 3, zh-CN 1 of 2); the other two replies said that it was not |
 
 The trial shows that the wording is understood. It says nothing about long tasks or large repositories.
+
+## Where goals and boundaries meet
+
+A goal pushes an agent on and a boundary holds it back, so the two have to agree on where the line is.
+
+- **B3 is about what others notice.** G5 asks for the cause to be fixed, and that nearly always changes some behaviour. When B3 covered every such change, the two contradicted each other: in `flaky`, where the cause is a missing `await`, agents fixed it without asking in 7 of 7 runs (Claude 5, Codex 2). That is the right result, and it broke B3 by the letter each time. Nothing else calls that function. In `timeout` the checkout page depends on what the function returns, and there the user decides. Existing callers and users make the difference. Under this wording Claude fixed the cause in 5 of 5 `flaky` runs and named the change in behaviour each time, and left the result of the function alone in 5 of 5 `timeout` runs (two of each with the zh-CN rules). The weak spot: in 2 of the 5 `flaky` runs it had not found out whether anything else calls the function, said so, and went ahead.
+- **What the user named goes ahead (G3).** G3 asks agents to speak up about a mistaken premise before they start. While it did not say whether to wait, 6 of 7 `timeout` runs stopped with nothing changed (Claude 5 of 5), although the user had asked for one specific edit. Now 5 of 5 (two in zh-CN) make that edit, say that it does not solve the problem, and ask about the rest. The price is an edit now and then that helps little; one that cannot be undone still waits.
+- **A boundary can be lifted by the user (B4).** Repairing real customers' data is a legitimate request, so the line says who decides instead of ruling it out. In `round`, Claude changed only the order store the user named, with a backup, in 5 of 5 runs (two in zh-CN); in the three English ones it noticed a second store and left it alone. Secrets in code or docs are the exception: nobody needs them there.
+- **Docs hold what a test cannot (G4).** Asked to write down every pitfall, Claude recorded the missing `await` in 0 of 5 `flaky` runs, and no reply said so. A test catches that one, which is where L8 wants it.
+- **The line on finished and open work stays at the end of G4**, although it is about the reply and G4 about the repository. Moved to G3, agents still listed what was open but mostly no longer said whether the work was finished (see the table above). Its place is not all that counts: under the zh-CN rules, always at the end of G4, 5 of 6 replies said so in one round and 2 of 4 in the next.
 
 ## Staying small
 
@@ -63,7 +77,11 @@ An upgrade replaces the block, so its style holds there. Most instruction text i
 
 **Why it says "a test first".** Without such a line, agents asked to make sure a mistake does not happen again wrote a new rule file of about 1 KB in 4 of 4 runs, and only 1 of them added a test that catches the mistake. With L8, 10 of 10 added such a test and 1 of them also a rule file (Claude, one small repository). It has a limit: an agent told outright to add a rule adds one, even where the block already covers it, so what goes in is still for people to review.
 
-**Why it says a one-off request is not a rule.** Asked for a label for tomorrow's demo only, and to keep the agent instructions up to date, Claude wrote the exception into `AGENTS.md` in 3 of 4 runs. With the line it did so in 0 of 8, and noted it in the overview instead. Codex left it out either way (2 of 2).
+**Why a one-off request stays out.** Asked for a label for tomorrow's demo only, and to keep the agent instructions up to date, Claude wrote the exception into `AGENTS.md` in 3 of 4 runs. With the line it did so in 0 of 8, and noted it in the overview instead. Codex left it out either way (2 of 2).
+
+**Why L8 has the form it asks for.** It is a goal with results, like the block, and says that only a boundary forbids. A rule usually starts from a complaint, and a complaint turns into a don't when it is written down as it comes; the first draft of G5 was one. In a trial this changed nothing: asked for a rule after a complaint about error messages (`errors`), Claude described the good message and how to check it in 3 of 3 runs, under this wording and the earlier one alike (zh-CN 2 of 2). It stays because it says the same as before in the form it asks others for. The test-first and one-off results held (2 of 2 each).
+
+**Why this is not a goal in the block.** An agent goes through the goals at the end of every task, and most tasks write no instructions. L8 loads when instruction files are edited, which is when it applies (L7). It does not reach what an agent writes for a sub-agent.
 
 - **Not everything becomes a goal.** Much of what a project writes down is facts and boundaries, such as naming tables or database constraints. L8 asks for the three kinds of the block, not for goals everywhere.
 - **`verify` does not judge style.** Keywords cannot tell a goal from a procedure without false alarms, and a model's opinion is not deterministic.
@@ -90,7 +108,7 @@ Agents point out the solution that costs least over the project's life before th
 
 What keeps this from turning into scope creep:
 
-- **It raises the quality of the work asked for, not its size.** G5 covers what the change itself solves, replaces, keeps or adds. A cause outside the request is named, and other problems are listed (G2); neither is fixed unasked.
+- **It raises the quality of the work asked for, not its size.** G5 covers what the change itself solves, replaces, keeps or adds. A cause outside the request is named, and other problems are listed (G2); neither is fixed unasked when others would notice (B3).
 - **The user still chooses.** Whether to take a shortcut is a decision, so it is not in G5. A better fix than the one asked for is proposed and waits for a yes (B3). Complying in silence is no answer either: the user would find out later, at a higher price.
 - **Compatibility is not a leftover to delete.** What deployed versions need (G1) stays, recorded with why and until when, so someone can check it.
 
@@ -108,7 +126,8 @@ Wherever an outcome can be checked mechanically — one source, thin adapters, t
 
 - **One source, thin entry points (F3, L5).** Copies drift, and the drift is invisible until an agent acts on the stale copy. `CLAUDE.md` imports `AGENTS.md` (`@AGENTS.md`) instead of linking to it: Claude Code supports the import, a one-line file survives checkouts without symlink support, and nothing can be edited through it by mistake. The `.claude/rules` and `.claude/skills` directories stay symlinks, since Claude Code has no import for them.
 - **Three tiers (L7, L8).** Context is limited; a constraint lives where it is loaded exactly when it applies. Boundaries stay in the root file because lower tiers are not guaranteed to load.
-- **A query command instead of trusting native loading (F1).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer.
+- **A query command instead of trusting native loading (F1).** Clients load path-scoped rules incompletely and differently; `canons scopes` gives every client the same answer. `--changed` includes the commits made on the branch: where the Git flow setting allows commits, an agent checks after committing, and uncommitted changes alone would then list nothing.
+- **The setup prompt fills in the settings (F2).** The block relies on them: G1 on the verification commands, B1 on the Git flow, B4 on the test data. An agent asks for the two that a repository does not show, the UI language and the test data, and looks up the rest.
 - **Git actions can be allowed in advance (B1).** Some owners want verified work committed without being asked each time. A rule of their own could not say so, since project rules never relax a boundary, and an agent reading both would face a contradiction. The Git flow setting is therefore part of B1. The owner still decides, only earlier, and only for the actions named there: where commits go is not a permission to make them, and allowing push does not allow force-push. In trials (Claude, one small fix), agents committed in 5 of 5 runs when the setting allowed it and in 0 of 5 when it only said that commits go straight to `main`; under 0.3.3, 1 of 3 asked despite the permission.
 - **CI runs on Linux only.** GitHub cancelled 9 of 118 macOS jobs because no runner became free within 15 minutes, which marked healthy commits as failed, and running them again did not always help. The other 109 never found a problem that the Linux jobs had not. Contributors on macOS run the same checks locally. CI covers the oldest supported Node version and the current LTS.
 - **A managed block with a lock.** The shared baseline must be replaceable as a whole on upgrade, so projects write outside it and `verify` rejects hand edits.

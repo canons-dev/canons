@@ -19,4 +19,8 @@ paths:
 - **L5** Client entry points are thin adapters, because copies and reversed links drift: `CLAUDE.md` holds only the import `@AGENTS.md`, `.claude/rules` and `.claude/skills` are relative symlinks, and a new client gets the same kind of adapter, never a copy of the content. Client configuration and permissions stay in each client's own directory; an allow-list for one client never authorizes another.
 - **L6** Skills describe the capabilities they need in plain terms; anything client-specific (parameters, UI, delegation) needs a stated fallback, and required confirmations and verification stay mandatory.
 - **L7** Each constraint sits where it loads whenever it applies: what must always hold in the root `AGENTS.md`, subsystem guards in path-scoped rules. Boundaries never move down, since lower tiers may not load.
-- **L8** What a project adds here is written like the block: a result someone else can check, a decision that stays with the user, or a fact an agent cannot guess. Steps go in a skill; a one-off request is not a rule. A mistake becomes a test or another automatic check first; if text is still needed, sharpen the line it belongs to before adding one, and remove what it replaces.
+- **L8** What a project adds here tells agents what to achieve and how anyone can tell, and leaves the method to them, so a stronger agent can do better than the author foresaw.
+  - A goal describes how things are when the work is done, and where to see it: the diff, the docs or the reply.
+  - Only a boundary forbids; it names an action the user decides. A fact is something an agent cannot guess.
+  - Steps are in a skill, and a one-off request stays out.
+  - A mistake is caught by a test or another automatic check first. If text is still needed, it sharpens the line it belongs to before adding one, and what it replaces is gone.

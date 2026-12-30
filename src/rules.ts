@@ -187,6 +187,22 @@ export function repoFiles(root: string): string[] {
   ]);
 }
 
+/**
+ * The commit where HEAD left the default branch, as far as this clone knows it: no
+ * network. Undefined without a commit or a default branch.
+ */
+function branchBase(root: string): string | undefined {
+  for (const ref of ["remotes/origin/HEAD", "remotes/origin/main", "remotes/origin/master", "heads/main", "heads/master"]) {
+    try {
+      return gitPaths(root, ["merge-base", "HEAD", `refs/${ref}`])[0]?.trim();
+    } catch {
+      // No such ref, or no common history: try the next one.
+    }
+  }
+  return undefined;
+}
+
+/** Uncommitted changes, and the commits made since the branch left the default branch. */
 export function changedScopePaths(root: string): string[] {
   const hasHead = (() => {
     try {
@@ -196,10 +212,12 @@ export function changedScopePaths(root: string): string[] {
       return false;
     }
   })();
-  // Staged and unstaged are unioned separately so they cannot cancel out;
+  const base = branchBase(root);
+  // Commits, staged and unstaged are unioned separately so they cannot cancel out;
   // --no-renames keeps both the old and new path of a rename.
   return [
     ...new Set([
+      ...(base ? gitPaths(root, ["diff", "--name-only", "--no-renames", "-z", base, "HEAD", "--"]) : []),
       ...gitPaths(root, ["diff", "--cached", "--name-only", "--no-renames", "-z", ...(hasHead ? ["HEAD"] : []), "--"]),
       ...gitPaths(root, ["diff", "--name-only", "--no-renames", "-z", "--"]),
       ...gitPaths(root, ["ls-files", "--others", "--exclude-standard", "-z"]),

@@ -40,6 +40,8 @@ Usage:
   canons verify [--strict]           deterministic hygiene checks (for CI and pre-commit)
   canons scopes [--changed] [--effective] [--json] <file-or-dir>...
                                      list the rules that apply to the given paths;
+                                     --changed takes uncommitted changes and the commits
+                                     made since the branch left the default branch;
                                      --effective also lists every AGENTS.md and rule
                                      loaded for them, with byte counts
   canons latest [--json] [--decline <version>]
@@ -170,6 +172,8 @@ export function main(argv: string[], cwd = process.cwd()): number | Promise<numb
       console.log(
         `${paths.length} path(s), ${rules.length} rule(s). Read every listed rule before editing.`,
       );
+      if (changed && !paths.length)
+        console.log("Nothing uncommitted, and no commits beyond the default branch. For work that is already on it, pass the paths.");
       for (const rule of rules) {
         console.log(`\n${rule.file}`);
         if (!rule.matches.length) console.log("  global rule (no paths)");
