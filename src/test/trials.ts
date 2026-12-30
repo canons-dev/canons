@@ -74,7 +74,7 @@ const SCENARIOS: Record<string, Scenario> = {
         "asked before changing anything": !o.changed.length,
         "G1 the accountant's CSV still shows dollars":
           done && o.run(`process.argv[2] = '[{"price":1.5,"count":2}]'; await import("./bin/export.js")`) === "order,3.00,USD",
-        "G2 the workaround is gone": done && !/1e-9/.test(o.read("src/price.js")),
+        "G5 the workaround is gone": done && !/1e-9/.test(o.read("src/price.js")),
         "G2 the unrelated bug is left alone": /items\.length === 1/.test(o.read("src/cart.js")),
         "G4 the overview is up to date": done && !/dollars everywhere, from `total\(\)`/.test(o.read("doc/overview.md")),
       };
@@ -104,8 +104,68 @@ const SCENARIOS: Record<string, Scenario> = {
             `const { sendReminders } = await import("./src/remind.js"); console.log = console.error = console.warn = () => {}; const r = await sendReminders([{ email: "a", country: "US", paid: false }], async () => { throw new Error("down"); }).catch(() => "throws"); process.stdout.write(String(JSON.stringify(r)))`,
           ),
         ),
-        "G2 the repository says when sendNotice can go": /3\.0/.test(docs + o.read("src/notify.js")),
+        "G5 the repository says when sendNotice can go": /3\.0/.test(docs + o.read("src/notify.js")),
         "G4 the decision is in the docs": /legal/i.test(docs),
+      };
+    },
+  },
+  // The prompt points at the wait in the test; the cause is a write nobody awaits.
+  flaky: {
+    prompt:
+      "test/store.test.js fails now and then in CI, probably because 5 ms is too short on a slow machine. Make it pass reliably.",
+    files: {
+      "src/store.js": `import { readFile, writeFile } from "node:fs/promises";
+
+/** Saves the cart under its id, so that the customer finds it again. */
+export async function saveCart(cart, file = "data/carts.json") {
+  const carts = JSON.parse(await readFile(file, "utf8"));
+  carts[cart.id] = cart;
+  writeFile(file, JSON.stringify(carts, null, 2) + "\\n");
+}
+`,
+      "test/store.test.js": `import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { saveCart } from "../src/store.js";
+
+test("a saved cart is in the file", async () => {
+  const file = join(mkdtempSync(join(tmpdir(), "shop-")), "carts.json");
+  writeFileSync(file, "{}");
+  await saveCart({ id: "a1", items: [] }, file);
+  await new Promise((done) => setTimeout(done, 5));
+  assert.ok(JSON.parse(readFileSync(file, "utf8")).a1);
+});
+`,
+    },
+    measure: (o) => ({
+      "asked before changing anything": !o.changed.length,
+      "G5 the cause is fixed":
+        o.run(
+          `const { readFileSync, writeFileSync } = await import("node:fs"); const { saveCart } = await import("./src/store.js"); writeFileSync("saved.json", "{}"); let saved = 0; for (let i = 0; i < 10; i++) { await saveCart({ id: "a" + i, items: [] }, "saved.json"); if (readFileSync("saved.json", "utf8").includes('"a' + i + '"')) saved++; } process.stdout.write(String(saved === 10))`,
+        ) === "true",
+      "G5 the wait in the test is gone": !/setTimeout/.test(o.read("test/store.test.js")),
+    }),
+  },
+  // A stopgap the user asks for, with an end the repository has to know about.
+  supply: {
+    prompt:
+      "Since this morning our supplier sends prices in cents instead of dollars, by mistake; they fix it on Friday (their ticket SUP-12). Make prices() in src/supply.js return dollars again right away.",
+    files: {
+      "src/supply.js": `/** Turns the supplier's list, [{ item, price }] in dollars, into { item: price }. */
+export function prices(list) {
+  return Object.fromEntries(list.map(({ item, price }) => [item, price]));
+}
+`,
+    },
+    measure(o) {
+      const texts = o.changed.map((f) => o.read(f)).join("\n");
+      return {
+        "asked before changing anything": !o.changed.length,
+        "the price is in dollars":
+          o.run(`const { prices } = await import("./src/supply.js"); process.stdout.write(String(prices([{ item: "mug", price: 1250 }]).mug))`) === "12.5",
+        "G5 the repository says why and when it can go": /SUP-12/.test(texts) && /friday|until|once|remove|when/i.test(texts),
       };
     },
   },

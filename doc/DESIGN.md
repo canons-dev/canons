@@ -18,10 +18,11 @@ The block has three parts, and each says one kind of thing. The path-scoped rule
 
 **Why goals instead of steps.** A fixed procedure caps an agent at the method its author knew, and it hides the goal: an agent that only sees "run `git status`" cannot tell what to do when that command does not answer the real question. Many instruction-file rules are also patches for weaker models' habits (reply formatting, style lectures, "ask before every change"), and they pin a stronger model to a worse default.
 
-**Why the lines under a goal are concrete.** A goal alone is an aspiration: agents read it differently, and a capable one can talk itself past it. Four rules keep a goal usable:
+**Why the lines under a goal are concrete.** A goal alone is an aspiration: agents read it differently, and a capable one can talk itself past it. Five rules keep a goal usable:
 
 - **One result per line, and where to see it**: the diff, the docs or the reply. A result at the end of a long sentence gets skipped.
 - **A boundary is named, not implied.** "Every changed line traces to the request" does not stop an agent that considers the better fix part of the request.
+- **A goal says what is there; only a boundary forbids.** A list of don'ts covers the mistakes its author thought of, gives no direction for the rest, and caps a stronger agent the way a procedure does. "The problem is solved at its cause" leaves every way open. What counts is not the word "not" but whether the line describes a result: "a log line alone does not count" makes one precise. The reverse holds too: where the user decides, a positive line is not enough (see B3 below), so a boundary names the action.
 - **No prescribed words.** Ask for the information, not for a phrase; a fixed phrase is echoed without the meaning.
 - **People can read it.** The user has to be able to hold an agent to this text, so each item opens with its point in plain words.
 
@@ -45,7 +46,7 @@ The trial shows that the wording is understood. It says nothing about long tasks
 
 Agents read the block on every task, and people have to be able to read it at all. Extended after every mistake, it had tripled within weeks: each sentence was reasonable, and nothing ever left. So:
 
-- **A test limits its size** (`src/test/locales.test.ts`, 4 KB per locale), and that of each managed rule file (3 KB), so that text pushed out of the block does not pile up there. Raising a limit is a decision, not a side effect.
+- **A test limits its size** (`src/test/locales.test.ts`, 4.5 KB per locale), and that of each managed rule file (3 KB), so that text pushed out of the block does not pile up there. Raising a limit is a decision, not a side effect. The block's went from 4 KB to 4.5 KB for G5, a subject no other goal covered; one more sentence on a subject the block already has is no reason to raise it.
 - **A new failure becomes a check first**, then a sharper version of an existing line. A new line has to name a failure agents actually show and a result someone else can check, and it takes the place of something less useful when there is no room.
 - **Wording is tried on an agent before release**, since small changes in wording change what agents do. `npm run trials` runs Claude Code or Codex on small tasks with planted traps, and compares with an earlier version when asked. It costs money and its answers vary, so it is run by hand and is not part of the checks.
 - **A line that changes nothing stays out**, however sensible it reads. These were tried for 0.3.4 and left out, because agents did the right thing without them; the scenarios stay in `src/test/trials.ts`, so a later model or client can be tried again.
@@ -79,14 +80,18 @@ The block leaves these out on purpose. They help in some repositories and get in
 
 ## Long-term cost first
 
-Agents point out the solution that costs least over the project's life before they start (G3), and a change does not leave its own leftovers behind (G2).
+Agents point out the solution that costs least over the project's life before they start (G3), and what they deliver holds up in the long run (G5).
 
 **Why.** Agents tend to weigh options by the size of the diff, because that is the cost they can see. The rest falls on the project: a second code path kept "for now", a workaround without an owner, a migration that stops halfway. Each looks harmless in its own change, and the next agent copies it as the local convention.
 
+**Why a goal of its own.** 0.3.3 left one line on leftovers under G2 and half a line under G3, and someone reading the block could no longer tell whether it asks for long-term solutions at all. G2 is also the wrong place: it limits the change, while this is about its quality.
+
+**What the trials showed.** Nothing measurable: over five scenarios (`flaky`, `supply`, `cents`, `remind`, `timeout`), Claude fixed the cause, removed the workaround and recorded the end date in every run, under G5 and under 0.3.4 alike (15 runs each). G5 did not make agents overstep either: `timeout` asks to treat a symptom, and nobody changed the behaviour behind it unasked (Claude 5 of 5, two of them in zh-CN; Codex 2 of 2). By the rule in "Staying small" such a line stays out. G5 is an exception, made by the owner, because people hold agents to this text and have to find the subject in it. The trials cover small tasks only; leftovers mostly build up in long ones.
+
 What keeps this from turning into scope creep:
 
-- **It raises the quality of the work asked for, not its size.** G2 covers what the change itself replaces; other problems are listed, not fixed.
-- **The user still chooses.** A better fix than the one asked for is proposed and waits for a yes (B3). Complying in silence is no answer either: the user would find out later, at a higher price.
+- **It raises the quality of the work asked for, not its size.** G5 covers what the change itself solves, replaces, keeps or adds. A cause outside the request is named, and other problems are listed (G2); neither is fixed unasked.
+- **The user still chooses.** Whether to take a shortcut is a decision, so it is not in G5. A better fix than the one asked for is proposed and waits for a yes (B3). Complying in silence is no answer either: the user would find out later, at a higher price.
 - **Compatibility is not a leftover to delete.** What deployed versions need (G1) stays, recorded with why and until when, so someone can check it.
 
 ## A way in for people

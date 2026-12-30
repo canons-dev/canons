@@ -60,7 +60,7 @@ test("ids cited in shipped rule content exist", () => {
 // reasonable sentence at a time. The rule files have a limit too, or what does
 // not fit in the block would pile up there. Raising a limit is a decision,
 // recorded in doc/DESIGN.md ("Staying small").
-const BLOCK_MAX_BYTES = 4096;
+const BLOCK_MAX_BYTES = 4608;
 const RULE_MAX_BYTES = 3072;
 
 test("the block and the rule files stay small in every locale", () => {

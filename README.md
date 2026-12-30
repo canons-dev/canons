@@ -20,7 +20,7 @@ An instruction file tends to grow with every mistake an agent makes, and hardly 
 
 canons builds that into the shared baseline:
 
-- **Four goals, each with results you can check.** The change works, it is what you asked for, you can decide well, and the next person can continue. How to get there is up to the agent.
+- **Five goals, each with results you can check.** The change works, it is what you asked for, you can decide well, the next person can continue, and the solution holds up in the long run. How to get there is up to the agent.
 - **Four boundaries that do not loosen.** However capable the model is, Git history, other people's work and changes you did not ask for stay your decision, and real users and secrets stay out of it.
 - **A few facts an agent cannot guess**, such as which rules its client does not load.
 - **No pile-up.** A test limits the size of the baseline, and an upgrade replaces it as a whole, so outdated rules leave your `AGENTS.md` too.

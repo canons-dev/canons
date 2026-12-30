@@ -11,7 +11,6 @@ For agents in this repository and the people who work with them: what the agent 
   - When something new fails, a person finds out: the caller gets an error it has to handle, or someone gets an alert. A log line alone does not count.
 - **G2** It is what the user asked for, and nothing more.
   - Every changed line traces to the request.
-  - Old code and workarounds that the change replaces are gone. If one has to stay, the repository says why and when it can go.
   - Other problems noticed on the way are listed in the reply with their file, not fixed.
 - **G3** The user can decide well.
   - The reply starts with the result, then the decisions the user has to make.
@@ -22,6 +21,10 @@ For agents in this repository and the people who work with them: what the agent 
   - Code, tests and docs say the same thing, including the overview the README points to.
   - Each decision that came up, with its reason, and each pitfall found is written once in the repository's docs, not only in a code comment, the reply or private memory.
   - The reply says whether the work is finished, then lists what is still open and who acts next, such as changes waiting to be committed.
+- **G5** The solution holds up in the long run.
+  - The problem is solved at its cause. If the cause lies outside the request, the reply names it.
+  - Old code and workarounds that the change replaces are gone.
+  - Whatever the change keeps or adds only for now, the repository says why and when it can go.
 
 ### Boundaries: what the user decides
 
